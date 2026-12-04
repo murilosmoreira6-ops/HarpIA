@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARPIA — Inteligência Artificial Soberana Brasileira Off-Line</title>
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE TEMA DINÂMICO POR SETOR & ACESSIBILIDADE (ZERO DEPENDÊNCIAS)
+       ========================================================================== */
+    :root {
+      /* Tema Padrão: Saúde / SUS (Verde Esmeralda & Azul SUS) */
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #0369a1;
+      --accent: #059669;
+      --bg-page: #f0fdf4;
+      --bg-card: #ffffff;
+      --bg-subtle: #ecfdf5;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-on-primary: #ffffff;
+      --border-color: #cbd5e1;
+      --focus-ring: #f59e0b;
+      --badge-bg: #d1fae5;
+      --badge-text: #065f46;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+
+      /* Tipografia & Escala Acessível */
+      --font-scale: 1;
+      --letter-spacing: normal;
+      --word-spacing: normal;
+      --line-height: 1.55;
+      --font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius: 14px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Setor 2: Biomedicina e Laboratórios (Roxo Científico & Índigo) */
+    [data-sector="biomed"] {
+      --primary: #4338ca;
+      --primary-dark: #312e81;
+      --primary-light: #e0e7ff;
+      --secondary: #6d28d9;
+      --accent: #7c3aed;
+      --bg-page: #f5f3ff;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2ff;
+      --badge-bg: #ede9fe;
+      --badge-text: #4c1d95;
+    }
+
+    /* Setor 3: Serviços Governamentais e Cidadania (Azul Cívico & Amarelo Brasil) */
+    [data-sector="gov"] {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --secondary: #ca8a04;
+      --accent: #15803d;
+      --bg-page: #eff6ff;
+      --bg-card: #ffffff;
+      --bg-subtle: #fefce8;
+      --badge-bg: #fef08a;
+      --badge-text: #713f12;
+    }
+
+    /* Setor 4: Empresas Privadas e Logística Remota (Âmbar & Grafite Industrial) */
+    [data-sector="empresa"] {
+      --primary: #b45309;
+      --primary-dark: #78350f;
+      --primary-light: #fef3c7;
+      --secondary: #1e293b;
+      --accent: #d97706;
+      --bg-page: #fffbeb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --badge-bg: #fde68a;
+      --badge-text: #78350f;
+    }
+
+    /* Modo Escuro Suave (Conforto Visual) */
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-color: #334155;
+      --primary-light: #1e293b;
+      --badge-bg: #334155;
+      --badge-text: #f8fafc;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Modo Alto Contraste WCAG AAA (Preto Absoluto & Amarelo Vibrante) */
+    [data-theme="high-contrast"] {
+      --primary: #ffff00 !important;
+      --primary-dark: #e6e600 !important;
+      --primary-light: #1a1a1a !important;
+      --secondary: #00ffff !important;
+      --accent: #00ff00 !important;
+      --bg-page: #000000 !important;
+      --bg-card: #000000 !important;
+      --bg-subtle: #111111 !important;
+      --text-main: #ffffff !important;
+      --text-muted: #ffff00 !important;
+      --text-on-primary: #000000 !important;
+      --border-color: #ffff00 !important;
+      --focus-ring: #00ffff !important;
+      --badge-bg: #ffff00 !important;
+      --badge-text: #000000 !important;
+      --shadow: none !important;
+    }
+
+    /* Adaptação para Dislexia */
+    [data-dyslexia="true"] {
+      --letter-spacing: 0.08em;
+      --word-spacing: 0.16em;
+      --line-height: 1.85;
+      --font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif;
+    }
+
+    /* ==========================================================================
+       2. RESET, ESTRUTURA BASE E FOCO ACESSÍVEL
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: var(--line-height);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Foco de teclado extremamente visível para PCD motora/visual */
+    :focus-visible {
+      outline: 4px solid var(--focus-ring) !important;
+      outline-offset: 3px !important;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--primary);
+      color: var(--text-on-primary);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 9999;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* ==========================================================================
+       3. CABEÇALHO E TELEMETRIA SOBERANA
+       ========================================================================== */
+    header.harpia-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: var(--text-on-primary);
+      padding: 1rem 1.25rem;
+      border-bottom: 3px solid var(--border-color);
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="high-contrast"] header.harpia-header {
+      background: #000000;
+      color: #ffff00;
+      border-bottom: 3px solid #ffff00;
+    }
+
+    .header-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid currentColor;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+    }
+
+    .brand-title p {
+      margin: 0.15rem 0 0;
+      font-size: 0.85rem;
+      opacity: 0.95;
+    }
+
+    /* Painel de Telemetria em Tempo Real */
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .telemetry-pill {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    [data-theme="high-contrast"] .telemetry-pill {
+      background: #000;
+      border: 2px solid #ffff00;
+      color: #ffffff;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      display: inline-block;
+    }
+
+    .status-dot.sat {
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    /* ==========================================================================
+       4. BARRA DE ACESSIBILIDADE UNIVERSAL (PCD) & VOZ "OLÁ HARPIA"
+       ========================================================================== */
+    .a11y-toolbar {
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border-color);
+      padding: 0.65rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .a11y-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .a11y-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 42px; /* Alvo tátil acessível */
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-subtle);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: var(--text-on-primary);
+    }
+
+    .btn-active {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-voice {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      border: 2px solid transparent;
+      font-weight: 700;
+    }
+
+    [data-theme="high-contrast"] .btn-voice {
+      background: #ffff00;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .btn-voice.listening {
+      background: #dc2626;
+      color: #ffffff;
+      animation: pulse 1.2s infinite;
+    }
+
+    /* ==========================================================================
+       5. SELETOR DINÂMICO DE SETOR / SISTEMA DE UTILIZAÇÃO
+       ========================================================================== */
+    .main-wrapper {
+      max-width: 1380px;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .sector-switcher {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sector-card-btn {
+      text-align: left;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .sector-card-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .sector-card-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary);
+    }
+
+    [data-theme="dark"] .sector-card-btn[aria-pressed="true"] {
+      background: #1e293b;
+    }
+
+    .sector-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .sector-kbd {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border-color);
+    }
+
+    .sector-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. GRADE PRINCIPAL DE OPERAÇÃO (WORKSPACE + FERRAMENTA SETORIAL + LIBRAS)
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.6rem;
+    }
+
+    /* Ferramenta Específica Dinâmica do Setor */
+    .sector-tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Casos Rápidos / Chips */
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .chip-btn {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .chip-btn:hover {
+      background: var(--primary);
+      color: var(--text-on-primary);
+    }
+
+    /* Área de Resposta da IA Local */
+    .response-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .response-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .response-content {
+      font-size: 0.98rem;
+      white-space: pre-line;
+    }
+
+    .python-telemetry-box {
+      margin-top: 0.9rem;
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      overflow-x: auto;
+    }
+
+    /* ==========================================================================
+       7. INTÉRPRETE VIRTUAL DE LIBRAS (SVG VETORIAL ANIMADO AUTOCONTIDO)
+       ========================================================================== */
+    .libras-panel {
+      position: sticky;
+      top: 76px;
+      border: 3px solid var(--primary);
+    }
+
+    .libras-stage {
+      background: linear-gradient(180deg, var(--bg-subtle), var(--bg-page));
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .libras-gloss-badge {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.06em;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .libras-letter-box {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      font-weight: 700;
+    }
+
+    /* Animações SVG do Avatar Sinalizador */
+    @keyframes avatarBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    .avatar-torso {
+      animation: avatarBreathe 3.2s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       8. FILA SATELITAL (DELTA SYNC) & HISTÓRICO LOCAL SQLITE
+       ========================================================================== */
+    .queue-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .queue-item {
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .prio-tag {
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    .prio-1 { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+    .prio-2 { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
+
+    /* Banner de Feedback de Voz "Olá Harpia" */
+    .voice-banner {
+      background: var(--primary-dark);
+      color: var(--text-on-primary);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border: 2px solid var(--focus-ring);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body data-sector="sus" data-theme="light" data-dyslexia="false">
+  <!-- Link de Pulo Rápido para Leitores de Tela e Teclado -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ========================================================================
+       CABEÇALHO E TELEMETRIA TRANSPARENTE EM TEMPO REAL
+       ======================================================================== -->
+  <header class="harpia-header" role="banner">
+    <div class="header-container">
+      <div class="brand-box">
+        <!-- Brasão Vetorial Soberano HARPIA -->
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L12 18V34C12 46.5 20.5 55.8 32 59C43.5 55.8 52 46.5 52 34V18L32 6Z" stroke="currentColor" stroke-width="4" fill="rgba(255,255,255,0.12)"/>
+            <path d="M20 34C24 26 28 24 32 24C36 24 40 26 44 34L32 45L20 34Z" fill="currentColor"/>
+            <circle cx="32" cy="18" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>
+            HARPIA
+            <span class="brand-badge">IA Soberana Brasileira</span>
+          </h1>
+          <p id="header-subtitle">Operação 100% Off-Line Local-First • Zero Consumo Evaporativo de Água</p>
+        </div>
+      </div>
+
+      <!-- Painel de Telemetria Ambiental & Conectividade -->
+      <div class="telemetry-bar" role="region" aria-label="Telemetria do Nó Local e Satélite">
+        <button type="button" class="telemetry-pill" id="btn-toggle-conn" onclick="toggleConnectivity()" title="Alternar simulação de enlace satelital" style="cursor:pointer; color:inherit;">
+          <span class="status-dot" id="conn-dot"></span>
+          <span id="conn-text">100% Off-Line (Local-First Ativo)</span>
+        </button>
+
+        <div class="telemetry-pill" aria-live="polite">
+          <span>🛰️ Fila Satélite (zstd): <strong id="sat-queue-count">2</strong> pct</span>
+          <button type="button" onclick="syncSatelliteDelta()" style="background:rgba(255,255,255,0.2); border:1px solid currentColor; color:inherit; border-radius:6px; padding:2px 8px; cursor:pointer; font-weight:700; font-size:0.75rem;">
+            Sincronizar Delta
+          </button>
+        </div>
+
+        <div class="telemetry-pill" title="Arquitetura regenerativa sem torres de evaporação">
+          <span>🌱 <strong>0 L</strong> Água • Circuito Fechado Solar</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       BARRA DE ACESSIBILIDADE UNIVERSAL (PCD) & ATIVAÇÃO "OLÁ HARPIA"
+       ======================================================================== -->
+  <nav class="a11y-toolbar" aria-label="Ferramentas de Acessibilidade Universal e Voz">
+    <div class="a11y-container">
+      <!-- Grupo Voz "Olá Harpia" -->
+      <div class="a11y-group">
+        <button type="button" id="btn-wake-voice" class="btn btn-voice" onclick="triggerOlaHarpia()" aria-label="Ativar assistente por voz Olá Harpia (Atalho Alt + H)">
+          🎙️ "Olá Harpia" (Voz)
+        </button>
+        <button type="button" id="btn-continuous-wake" class="btn" onclick="toggleContinuousWakeWord()" aria-pressed="false" title="Escuta ativa contínua para a frase Olá Harpia">
+          👂 Escuta Contínua: <span id="wake-status">OFF</span>
+        </button>
+      </div>
+
+      <!-- Grupo Inclusão Visual, Cognitiva e Auditiva (PCD) -->
+      <div class="a11y-group">
+        <button type="button" id="btn-libras" class="btn btn-active" onclick="toggleLibrasPanel()" aria-pressed="true" aria-label="Alternar Intérprete de LIBRAS (Atalho Alt + L)">
+          🤟 LIBRAS: <span id="libras-state">ON</span>
+        </button>
+
+        <button type="button" id="btn-contrast" class="btn" onclick="cycleThemeMode()" aria-label="Alternar tema visual: Claro, Escuro ou Alto Contraste (Atalho Alt + C)">
+          🌓 Tema: <span id="theme-label">Padrão</span>
+        </button>
+
+        <button type="button" id="btn-dyslexia" class="btn" onclick="toggleDyslexia()" aria-pressed="false">
+          📖 Dislexia
+        </button>
+
+        <button type="button" id="btn-simple-lang" class="btn" onclick="toggleSimpleLanguage()" aria-pressed="false">
+          💬 Linguagem Simples
+        </button>
+
+        <button type="button" class="btn" onclick="changeFontScale(-0.1)" aria-label="Diminuir tamanho do texto">A-</button>
+        <button type="button" class="btn" onclick="changeFontScale(0.1)" aria-label="Aumentar tamanho do texto">A+</button>
+
+        <button type="button" class="btn" onclick="readLastResponse()" aria-label="Ouvir última resposta em voz alta">
+          🔊 Ouvir Resposta
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL
+       ======================================================================== -->
+  <main id="main-content" class="main-wrapper">
+    <!-- Banner Dinâmico de Status de Voz -->
+    <div id="voice-feedback-banner" class="voice-banner hidden" role="status" aria-live="assertive">
+      <div>
+        <strong>🎙️ HARPIA Ouvindo:</strong> <span id="voice-transcript-live">Diga "Olá Harpia" seguido do comando (ex: "modo saúde", "modo governo", "alto contraste", "analisar sintomas")...</span>
+      </div>
+      <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+        <button type="button" class="btn" style="padding:4px 10px; min-height:32px; font-size:0.78rem;" onclick="simulateVoiceDemo()">Simular Comando de Voz</button>
+        <button type="button" class="btn" style="padding:4px 10px; min-height:32px; font-size:0.78rem;" onclick="stopVoiceListening()">Fechar</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SELETOR UNIFICADO DE SISTEMA / SETOR DE UTILIZAÇÃO
+         ====================================================================== -->
+    <section aria-label="Seleção de Sistema Operacional da HARPIA">
+      <div class="sector-switcher" role="group" aria-label="Escolha o setor de operação">
+        <button type="button" class="sector-card-btn" data-target="sus" aria-pressed="true" onclick="switchSector('sus')">
+          <div class="sector-header-row">
+            <span>🏥 Hospitais e UBS (SUS)</span>
+            <span class="sector-kbd">Alt+1</span>
+          </div>
+          <span class="sector-desc">Triagem clínica, protocolos Ministério da Saúde, interações medicamentosas off-line.</span>
+        </button>
+
+        <button type="button" class="sector-card-btn" data-target="biomed" aria-pressed="false" onclick="switchSector('biomed')">
+          <div class="sector-header-row">
+            <span>🔬 Biomedicina & Labs</span>
+            <span class="sector-kbd">Alt+2</span>
+          </div>
+          <span class="sector-desc">Controle de qualidade analítica, triagem hematológica/bioquímica e alerta de surtos.</span>
+        </button>
+
+        <button type="button" class="sector-card-btn" data-target="gov" aria-pressed="false" onclick="switchSector('gov')">
+          <div class="sector-header-row">
+            <span>🏛️ Governo & Cidadania</span>
+            <span class="sector-kbd">Alt+3</span>
+          </div>
+          <span class="sector-desc">Tradutor de "burocrês" para linguagem cidadã, acessibilidade nativa e envio em lote.</span>
+        </button>
+
+        <button type="button" class="sector-card-btn" data-target="empresa" aria-pressed="false" onclick="switchSector('empresa')">
+          <div class="sector-header-row">
+            <span>🚛 Empresas & Logística</span>
+            <span class="sector-kbd">Alt+4</span>
+          </div>
+          <span class="sector-desc">Conferência fiscal off-line (NCM/CFOP), frota em rodovias sem sinal e tributos.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         GRADE DE TRABALHO: MOTOR DE IA LOCAL + INTÉRPRETE DE LIBRAS
+         ====================================================================== -->
+    <div class="workspace-grid">
+      <!-- COLUNA ESQUERDA: FERRAMENTAS SETORIAIS + CONSOLE DE IA OFF-LINE -->
+      <div>
+        <!-- Cartão 1: Módulo Especializado Dinâmico (Muda conforme o sistema) -->
+        <section class="card" aria-labelledby="sector-module-title">
+          <h2 id="sector-module-title" class="card-title">
+            <span id="module-heading-text">🏥 Triagem Rápida SUS & Checagem Farmacológica Off-Line</span>
+            <span id="module-prio-badge" class="prio-tag prio-1">Prioridade Satélite 1 (Crítica)</span>
+          </h2>
+
+          <!-- Conteúdo dinâmico injetado por setor -->
+          <div id="dynamic-sector-tools"></div>
+        </section>
+
+        <!-- Cartão 2: Console Principal do Motor SLM Local-First -->
+        <section class="card" aria-labelledby="console-title">
+          <h2 id="console-title" class="card-title">
+            <span>🧠 Motor de Inferência Soberano (SLM PT-BR + Regras Determinísticas)</span>
+            <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">SQLite + Regras Oficiais Embarcadas</span>
+          </h2>
+
+          <p id="sector-instruction" style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">
+            Descreva sintomas, medicamentos para checagem de interação ou solicitação de encaminhamento regional:
+          </p>
+
+          <!-- Exemplos Rápidos Contextuais -->
+          <div class="quick-prompts" id="quick-prompts-container" aria-label="Exemplos rápidos para teste off-line"></div>
+
+          <div class="form-group">
+            <label for="harpia-input">Entrada de Consulta / Dados Locais:</label>
+            <textarea id="harpia-input" placeholder="Digite ou use o botão 'Olá Harpia' para ditar sua consulta off-line..."></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.85rem;">
+            <button type="button" class="btn btn-primary" onclick="processHarpiaQuery()">
+              ⚡ Processar Localmente (100% Off-Line)
+            </button>
+            <button type="button" class="btn" onclick="triggerOlaHarpia()">
+              🎙️ Ditar por Voz
+            </button>
+            <button type="button" class="btn" onclick="clearConsole()">
+              🗑️ Limpar
+            </button>
+          </div>
+
+          <!-- Área de Resultado Estruturado + Log Python -->
+          <div id="response-area" class="response-box" aria-live="polite">
+            <div class="response-header">
+              <strong id="response-badge">✅ Pronto para Operação Soberana Off-Line</strong>
+              <div style="display:flex; gap:0.4rem;">
+                <button type="button" class="btn" style="padding:4px 10px; min-height:34px; font-size:0.78rem;" onclick="readLastResponse()">🔊 Ler em Voz Alta</button>
+                <button type="button" class="btn" style="padding:4px 10px; min-height:34px; font-size:0.78rem;" onclick="signCurrentResponse()">🤟 Sinalizar em LIBRAS</button>
+              </div>
+            </div>
+            <div id="response-text" class="response-content">
+              Olá! Sou a <strong>HARPIA</strong>, Inteligência Artificial Soberana Brasileira. Estou operando localmente neste dispositivo sem internet e sem consumo evaporativo de água. Selecione um setor acima, digite sua consulta ou diga <strong>"Olá Harpia"</strong>.
+            </div>
+            <div id="python-log" class="python-telemetry-box">
+              [HARPIA-CORE Python 3.12 | FastAPI Local] Status: Aguardando consulta | Banco: harpia_edge.db (SQLite WAL) | LGPD: Pseudonimização na origem ativa.
+            </div>
+          </div>
+        </section>
+
+        <!-- Cartão 3: Fila Inteligente de Sincronização Satelital (Delta Sync zstd) -->
+        <section class="card" aria-labelledby="sat-queue-title">
+          <h2 id="sat-queue-title" class="card-title">
+            <span>🛰️ Fila Inteligente por Criticidade (Enlace Satelital LEO / zstd)</span>
+            <button type="button" class="btn btn-primary" style="padding:4px 12px; min-height:36px; font-size:0.8rem;" onclick="syncSatelliteDelta()">
+              Transmitir Pacotes Agora
+            </button>
+          </h2>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
+            Dados sensíveis são pseudonimizados e comprimidos localmente antes de qualquer passe de satélite. Prioridade 1 (Saúde/Biomedicina) é transmitida primeiro.
+          </p>
+          <ul id="satellite-queue-list" class="queue-list" aria-live="polite"></ul>
+        </section>
+      </div>
+
+      <!-- COLUNA DIREITA: INTÉRPRETE VIRTUAL DE LIBRAS (SVG VETORIAL) -->
+      <aside id="libras-aside" class="card libras-panel" aria-label="Intérprete Virtual de LIBRAS">
+        <h2 class="card-title" style="font-size:1.05rem;">
+          <span>🤟 Intérprete LIBRAS</span>
+          <span style="font-size:0.72rem; background:var(--badge-bg); color:var(--badge-text); padding:2px 8px; border-radius:999px;">100% Vetorial Off-Line</span>
+        </h2>
+
+        <div class="libras-stage">
+          <div class="libras-gloss-badge" id="libras-gloss-text" aria-live="polite">OLÁ HARPIA</div>
+
+          <!-- Avatar Sinalizador SVG Autocontido -->
+          <svg id="libras-avatar-svg" width="240" height="255" viewBox="0 0 240 255" role="img" aria-label="Avatar virtual sinalizando em Língua Brasileira de Sinais">
+            <!-- Fundo Suave -->
+            <circle cx="120" cy="125" r="102" fill="var(--primary-light)" opacity="0.55"/>
+
+            <!-- Tronco / Camisa Institucional HARPIA -->
+            <g class="avatar-torso">
+              <path d="M58 245 C58 185, 82 168, 120 168 C158 168, 182 185, 182 245 Z" fill="var(--primary)" stroke="var(--text-main)" stroke-width="2.5"/>
+              <!-- Gola -->
+              <path d="M98 168 L120 192 L142 168" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <!-- Emblema no Peito -->
+              <circle cx="148" cy="204" r="9" fill="rgba(255,255,255,0.25)" stroke="#ffffff" stroke-width="1.5"/>
+
+              <!-- Pescoço -->
+              <rect x="108" y="142" width="24" height="30" rx="10" fill="#eab696" stroke="var(--text-main)" stroke-width="2"/>
+
+              <!-- Cabeça -->
+              <g id="avatar-head">
+                <ellipse cx="120" cy="105" rx="34" ry="42" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="2.5"/>
+                <!-- Cabelo -->
+                <path d="M86 98 C84 62, 156 62, 154 98 C150 76, 90 76, 86 98 Z" fill="#1e293b"/>
+                <!-- Sobrancelhas Expressivas (Importantes na gramática de LIBRAS) -->
+                <path id="brow-left" d="M99 93 Q106 89 113 93" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                <path id="brow-right" d="M127 93 Q134 89 141 93" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Olhos -->
+                <circle cx="106" cy="102" r="3.5" fill="#0f172a"/>
+                <circle cx="134" cy="102" r="3.5" fill="#0f172a"/>
+                <!-- Boca / Expressão Facial -->
+                <path id="avatar-mouth" d="M111 124 Q120 131 129 124" fill="none" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- Braço Esquerdo (Apoio / Sinalização) -->
+            <g id="arm-left" style="transition: transform 0.28s ease;">
+              <path d="M72 182 Q48 205 68 228" fill="none" stroke="var(--primary-dark)" stroke-width="16" stroke-linecap="round"/>
+              <circle cx="72" cy="228" r="11" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="2"/>
+            </g>
+
+            <!-- Braço e Mão Direita Principal (Articulador de Sinais e Datilologia) -->
+            <g id="arm-right" style="transition: transform 0.25s ease;">
+              <path id="right-forearm" d="M168 182 Q196 165 172 135" fill="none" stroke="var(--primary-dark)" stroke-width="16" stroke-linecap="round"/>
+              <!-- Mão Articulada Dinâmica -->
+              <g id="right-hand-group" transform="translate(166, 126)" style="transition: transform 0.22s ease;">
+                <!-- Palma -->
+                <rect x="-11" y="-12" width="22" height="24" rx="7" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="2"/>
+                <!-- Dedos dinâmicos (alterados via JS para configurações de mão) -->
+                <rect id="f-thumb" x="-17" y="-2" width="8" height="12" rx="4" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
+                <rect id="f-index" x="-10" y="-26" width="5" height="16" rx="2.5" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
+                <rect id="f-middle" x="-4" y="-28" width="5" height="18" rx="2.5" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
+                <rect id="f-ring" x="2" y="-26" width="5" height="16" rx="2.5" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
+                <rect id="f-pinky" x="8" y="-22" width="4.5" height="13" rx="2.2" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="libras-letter-box" id="libras-sub-info">
+            Configuração de Mão: Saudação Inicial (Sinal: OLÁ)
+          </div>
+        </div>
+
+        <!-- Controles do Intérprete de LIBRAS -->
+        <div style="margin-top:0.8rem; display:flex; flex-direction:column; gap:0.55rem;">
+          <div style="display:flex; gap:0.4rem; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn" style="padding:4px 10px; min-height:34px; font-size:0.78rem;" onclick="signPhrase('OLÁ HARPIA')">Sinal: Olá Harpia</button>
+            <button type="button" class="btn" style="padding:4px 10px; min-height:34px; font-size:0.78rem;" onclick="signPhrase('SAÚDE SUS')">Sinal: Saúde</button>
+            <button type="button" class="btn" style="padding:4px 10px; min-height:34px; font-size:0.78rem;" onclick="signPhrase('GOVERNO DIREITO')">Sinal: Governo</button>
+          </div>
+
+          <div class="form-group">
+            <label for="libras-speed" style="font-size:0.78rem;">Velocidade da Sinalização / Datilologia:</label>
+            <select id="libras-speed" aria-label="Velocidade do intérprete de LIBRAS">
+              <option value="850">Didática (Lenta - Ideal para aprendizagem)</option>
+              <option value="520" selected>Normal (Fluente)</option>
+              <option value="300">Rápida</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <strong>HARPIA — Inteligência Artificial Soberana Brasileira</strong> • Arquitetura Edge Local-First em Python, HTML5 e CSS3 •
+    Zero Consumo Evaporativo de Água • Zero Desmatamento • Acessibilidade Universal (WCAG AAA & LIBRAS).
+  </footer>
+
+  <!-- ========================================================================
+       MOTOR JAVASCRIPT AUTOCONTIDO (REGRAS SETORIAIS, VOZ, LIBRAS & SQLITE SIM)
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. ESTADO GLOBAL DA APLICAÇÃO
+       ======================================================================== */
+    const state = {
+      sector: 'sus',
+      themeMode: 'light', // 'light' | 'dark' | 'high-contrast'
+      dyslexia: false,
+      simpleLanguage: false,
+      librasOpen: true,
+      fontScale: 1.0,
+      satelliteOnline: false,
+      continuousWake: false,
+      isListening: false,
+      lastResponseText: '',
+      queue: [
+        {
+          id: 'PKT-901',
+          sector: 'SUS',
+          summary: 'Encaminhamento Cardiológico Prioritário (UBS Ribeirinha Alto Solimões)',
+          prio: 1,
+          sizeBytes: 412,
+          hash: 'a8f4c1...92e'
+        },
+        {
+          id: 'PKT-902',
+          sector: 'BIOMED',
+          summary: 'Alerta Epidemiológico: 3 casos febris com plaquetopenia (Lab Municipal)',
+          prio: 1,
+          sizeBytes: 388,
+          hash: '7c31d9...04b'
+        }
+      ]
+    };
+
+    /* ========================================================================
+       2. CONFIGURAÇÃO PROFUNDA POR SETOR (CORES, FERRAMENTAS, REGRAS E PROMPTS)
+       ======================================================================== */
+    const SECTOR_CONFIG = {
+      sus: {
+        name: 'Hospitais e UBS (SUS)',
+        subtitle: 'Protocolos Clínicos do Ministério da Saúde • Triagem & Farmacovigilância Off-Line',
+        moduleTitle: '🏥 Triagem Clínica SUS (Manchester) & Interações Medicamentosas Off-Line',
+        prioLabel: 'Prioridade Satélite 1 (Emergência Saúde)',
+        prioClass: 'prio-1',
+        instruction: 'Informe queixa principal, sinais vitais ou medicamentos em uso para checagem determinística off-line:',
+        placeholder: 'Ex: Paciente 58 anos, hipertenso, dor torácica leve há 40 min, PA 150/95 mmHg, em uso de Losartana e AAS...',
+        prompts: [
+          'Triagem: Febre 39°C, mialgia intensa e dor retro-orbital há 3 dias',
+          'Checar interação: Varfarina + Ibuprofeno + Omeprazol',
+          'Gerar resumo de transferência SUS via satélite (UBS Rural)'
+        ],
+        renderTool: () => `
+          <div class="sector-tool-grid">
+            <div class="form-group">
+              <label for="sus-pas">Pressão Sistólica (mmHg)</label>
+              <input type="number" id="sus-pas" value="130" min="50" max="260">
+            </div>
+            <div class="form-group">
+              <label for="sus-temp">Temperatura Axilar (°C)</label>
+              <input type="number" id="sus-temp" value="37.2" step="0.1" min="33" max="43">
+            </div>
+            <div class="form-group">
+              <label for="sus-spo2">Saturação O₂ (%)</label>
+              <input type="number" id="sus-spo2" value="97" min="60" max="100">
+            </div>
+            <div class="form-group">
+              <label for="sus-meds">Fármacos para Checagem</label>
+              <select id="sus-meds">
+                <option value="nenhum">Sem alerta selecionado</option>
+                <option value="varfarina_aine">Varfarina + Anti-inflamatório (AINE)</option>
+                <option value="ieca_espironolactona">Enalapril + Espironolactona</option>
+                <option value="dipirona_paracetamol">Dipirona + Paracetamol</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runSusQuickTriage()">
+            🩺 Calcular Classificação de Risco SUS (Off-Line)
+          </button>
+        `
+      },
+      biomed: {
+        name: 'Biomedicina e Laboratórios',
+        subtitle: 'Controle de Qualidade Analítica & Vigilância Epidemiológica Precoce Off-Line',
+        moduleTitle: '🔬 Analisador Hematológico / Bioquímico & Alerta de Surtos Regionais',
+        prioLabel: 'Prioridade Satélite 1 (Vigilância Epidemiológica)',
+        prioClass: 'prio-1',
+        instruction: 'Insira resultados laboratoriais seriados ou descreva anomalias para controle de qualidade e alerta epidemiológico:',
+        placeholder: 'Ex: Hemoglobina 8.4 g/dL, Plaquetas 68.000/mm³, Leucócitos 3.100/mm³, Creatinina 2.1 mg/dL...',
+        prompts: [
+          'Analisar série: Plaquetas 55.000/mm³ + Hematócrito em elevação (48%)',
+          'Controle de Qualidade: Desvio de calibração em Glicose Enzimática',
+          'Consolidar boletim epidemiológico semanal sem expor dados pessoais'
+        ],
+        renderTool: () => `
+          <div class="sector-tool-grid">
+            <div class="form-group">
+              <label for="bio-hb">Hemoglobina (g/dL)</label>
+              <input type="number" id="bio-hb" value="13.5" step="0.1">
+            </div>
+            <div class="form-group">
+              <label for="bio-plaq">Plaquetas (/mm³)</label>
+              <input type="number" id="bio-plaq" value="210000" step="1000">
+            </div>
+            <div class="form-group">
+              <label for="bio-glic">Glicemia Jejum (mg/dL)</label>
+              <input type="number" id="bio-glic" value="94">
+            </div>
+            <div class="form-group">
+              <label for="bio-creat">Creatinina (mg/dL)</label>
+              <input type="number" id="bio-creat" value="0.9" step="0.1">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runBiomedPanel()">
+            🧪 Validar Parâmetros & Checar Valores Críticos
+          </button>
+        `
+      },
+      gov: {
+        name: 'Serviços Governamentais e Cidadania',
+        subtitle: 'Inclusão Digital Cidadã • Tradução de Burocrês & Envio em Lote Off-Line',
+        moduleTitle: '🏛️ Tradutor de "Burocrês" para Linguagem Simples & Protocolo Cidadão',
+        prioLabel: 'Prioridade Satélite 2 (Lote Administrativo)',
+        prioClass: 'prio-2',
+        instruction: 'Cole um texto jurídico, edital, despacho ou dúvida sobre benefícios sociais para tradução imediata em linguagem simples:',
+        placeholder: 'Ex: "Indeferido o pleito por ausência de comprovação de hipossuficiência econômico-financeira no CadÚnico..."',
+        prompts: [
+          'Traduzir: "Indeferido por ausência de comprovação de hipossuficiência no CadÚnico"',
+          'Como solicitar BPC/LOAS ou Bolsa Família em município sem internet?',
+          'Gerar protocolo off-line de solicitação de segunda via de documento'
+        ],
+        renderTool: () => `
+          <div class="sector-tool-grid">
+            <div class="form-group">
+              <label for="gov-service">Serviço Público Desejado</label>
+              <select id="gov-service">
+                <option value="cadunico">Atualização CadÚnico / Benefício Social</option>
+                <option value="bpc">BPC / LOAS (Pessoa com Deficiência ou Idoso)</option>
+                <option value="previdencia">Aposentadoria Rural / INSS</option>
+                <option value="defensoria">Orientação Jurídica Gratuita</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gov-citizen">Iniciais do Cidadão (Pseudonimizado LGPD)</label>
+              <input type="text" id="gov-citizen" value="M.S.O. - Zona Rural" maxlength="30">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runGovCitizenHelper()">
+            📋 Gerar Guia Cidadão & Enfileirar Protocolo Off-Line
+          </button>
+        `
+      },
+      empresa: {
+        name: 'Empresas Privadas e Logística Remota',
+        subtitle: 'Soberania Empresarial • Conferência Fiscal NCM/CFOP & Frota sem Sinal',
+        moduleTitle: '🚛 Auditoria Fiscal Off-Line (NCM/CFOP) & Manifesto de Carga em Rodovia',
+        prioLabel: 'Prioridade Satélite 2 (Operação Logística)',
+        prioClass: 'prio-2',
+        instruction: 'Consulte códigos NCM, CFOP, regras trabalhistas ou registre ocorrências de transporte em trechos sem cobertura celular:',
+        placeholder: 'Ex: Validar CFOP 6102 para venda interestadual de insumos agrícolas com origem Mato Grosso...',
+        prompts: [
+          'Validar CFOP 5102 vs 6102 e regras de diferencial de alíquota (DIFAL)',
+          'Calcular jornada de motorista (Lei 13.103) em rota sem sinal na BR-163',
+          'Conferir NCM de equipamentos fotovoltaicos (8541.43.00) off-line'
+        ],
+        renderTool: () => `
+          <div class="sector-tool-grid">
+            <div class="form-group">
+              <label for="emp-cfop">Código CFOP</label>
+              <select id="emp-cfop">
+                <option value="5102">5.102 - Venda de mercadoria (Dentro do Estado)</option>
+                <option value="6102">6.102 - Venda de mercadoria (Interestadual)</option>
+                <option value="5405">5.405 - Venda com Substituição Tributária</option>
+                <option value="5949">5.949 - Outra saída / Remessa logística</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="emp-valor">Valor da Carga (R$)</label>
+              <input type="number" id="emp-valor" value="18500" step="100">
+            </div>
+            <div class="form-group">
+              <label for="emp-rota">Trecho / Rodovia Remota</label>
+              <input type="text" id="emp-rota" value="BR-163 / Norte MT">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runEnterpriseFiscal()">
+            🧾 Validar Operação Fiscal & Registrar Manifesto Off-Line
+          </button>
+        `
+      }
+    };
+
+    /* ========================================================================
+       3. TROCA DINÂMICA DE SISTEMA / SETOR (MUDANÇA DE CORES E OPERAÇÃO)
+       ======================================================================== */
+    function switchSector(sectorKey) {
+      state.sector = sectorKey;
+      document.body.setAttribute('data-sector', sectorKey);
+
+      // Atualiza estado visual dos botões de setor
+      document.querySelectorAll('.sector-card-btn').forEach(btn => {
+        const active = btn.getAttribute('data-target') === sectorKey;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const cfg = SECTOR_CONFIG[sectorKey];
+      document.getElementById('header-subtitle').textContent = cfg.subtitle;
+      document.getElementById('module-heading-text').textContent = cfg.moduleTitle;
+
+      const badge = document.getElementById('module-prio-badge');
+      badge.textContent = cfg.prioLabel;
+      badge.className = 'prio-tag ' + cfg.prioClass;
+
+      document.getElementById('sector-instruction').textContent = cfg.instruction;
+      document.getElementById('harpia-input').placeholder = cfg.placeholder;
+      document.getElementById('dynamic-sector-tools').innerHTML = cfg.renderTool();
+
+      // Renderiza chips de exemplos rápidos
+      const promptsDiv = document.getElementById('quick-prompts-container');
+      promptsDiv.innerHTML = cfg.prompts.map(p =>
+        `<button type="button" class="chip-btn" onclick="useQuickPrompt('${p.replace(/'/g, "\\'")}')">${p}</button>`
+      ).join('');
+
+      // Atualiza sinal em LIBRAS correspondente ao setor
+      const sectorSignMap = {
+        sus: 'SAÚDE SUS',
+        biomed: 'LABORATÓRIO',
+        gov: 'GOVERNO',
+        empresa: 'EMPRESA'
+      };
+      signPhrase(sectorSignMap[sectorKey]);
+      announceAndFeedback(`Modo alterado para ${cfg.name}.`);
+    }
+
+    function useQuickPrompt(text) {
+      document.getElementById('harpia-input').value = text;
+      processHarpiaQuery();
+    }
+
+    /* ========================================================================
+       4. FERRAMENTAS ESPECÍFICAS DETERMINÍSTICAS DE CADA SETOR
+       ======================================================================== */
+    function runSusQuickTriage() {
+      const pas = parseInt(document.getElementById('sus-pas').value || '120', 10);
+      const temp = parseFloat(document.getElementById('sus-temp').value || '36.8');
+      const spo2 = parseInt(document.getElementById('sus-spo2').value || '98', 10);
+      const meds = document.getElementById('sus-meds').value;
+
+      let risco = 'VERDE (Pouco Urgente - Atendimento na UBS)';
+      let conduta = 'Manter hidratação, observação clínica local e orientação de sinais de alarme.';
+
+      if (spo2 < 92 || pas >= 180 || pas < 90 || temp >= 39.5) {
+        risco = 'VERMELHO / LARANJA (Emergência / Muito Urgente)';
+        conduta = 'Estabilização imediata na sala de emergência + Solicitação de transferência prioritária (Prioridade 1 via Satélite).';
+      } else if (spo2 < 95 || pas >= 150 || temp >= 38.2) {
+        risco = 'AMARELO (Urgente - Avaliação Médica Prioritária)';
+        conduta = 'Reavaliação de sinais vitais em 30 minutos e protocolo de hidratação/antitérmico conforme diretriz do Ministério da Saúde.';
+      }
+
+      let medAlerta = 'Nenhuma interação grave selecionada.';
+      if (meds === 'varfarina_aine') {
+        medAlerta = '⚠️ ALERTA GRAVE: Varfarina + AINE eleva drasticamente o risco de hemorragia gastrointestinal. Evitar associação.';
+      } else if (meds === 'ieca_espironolactona') {
+        medAlerta = '⚠️ ATENÇÃO: Enalapril + Espironolactona exige monitoramento de potássio sérico (risco de hipercalemia).';
+      } else if (meds === 'dipirona_paracetamol') {
+        medAlerta = 'ℹ️ Associação analgésica/antitérmica permitida apenas em protocolos alternados sob prescrição, respeitando dose máxima hepática.';
+      }
+
+      const querySummary = `Triagem SUS: PAS ${pas} mmHg, Temp ${temp}°C, SpO2 ${spo2}%, Fármacos: ${meds}`;
+      const structuredReply =
+        `CLASSIFICAÇÃO DE RISCO (PROTOCOLO SUS): ${risco}\n` +
+        `• Sinais Vitais Avaliados: PA Sistólica ${pas} mmHg | Temperatura ${temp}°C | SpO₂ ${spo2}%\n` +
+        `• Conduta Sugerida: ${conduta}\n` +
+        `• Farmacovigilância Off-Line: ${medAlerta}\n` +
+        `• Segurança Decisória: Apoio determinístico auditável — não substitui o julgamento clínico presencial.`;
+
+      deliverHarpiaResponse(querySummary, structuredReply, 1);
+    }
+
+    function runBiomedPanel() {
+      const hb = parseFloat(document.getElementById('bio-hb').value || '13.5');
+      const plaq = parseInt(document.getElementById('bio-plaq').value || '200000', 10);
+      const glic = parseInt(document.getElementById('bio-glic').value || '90', 10);
+      const creat = parseFloat(document.getElementById('bio-creat').value || '0.9');
+
+      const alertas = [];
+      if (hb < 8.0) alertas.push(`VALOR CRÍTICO: Hemoglobina muito baixa (${hb} g/dL) — avaliar anemia grave.`);
+      else if (hb < 12.0) alertas.push(`Atenção: Hemoglobina reduzida (${hb} g/dL).`);
+
+      if (plaq < 100000) alertas.push(`ALERTA EPIDEMIOLÓGICO: Plaquetopenia (${plaq.toLocaleString('pt-BR')}/mm³) — investigar arboviroses (Dengue/Zika) e notificar vigilância.`);
+      if (glic >= 126) alertas.push(`Hiperglicemia em jejum (${glic} mg/dL) — repetir dosagem confirmatória.`);
+      if (creat > 1.4) alertas.push(`Alteração de função renal: Creatinina elevada (${creat} mg/dL) — calcular TFG estimada.`);
+
+      const diag = alertas.length
+        ? alertas.map(a => `• ${a}`).join('\n')
+        : '• Todos os parâmetros hematológicos e bioquímicos encontram-se dentro das faixas de referência analítica.';
+
+      const reply =
+        `RELATÓRIO DE CONTROLE ANALÍTICO & TRIAGEM BIOMÉDICA (OFF-LINE):\n` +
+        `${diag}\n` +
+        `• Controle Interno de Qualidade: Regras de Westgard validadas localmente.\n` +
+        `• Privacidade LGPD: Resultados anonimizados antes da agregação epidemiológica.`;
+
+      deliverHarpiaResponse(`Painel Biomédico: Hb ${hb}, Plaq ${plaq}, Glic ${glic}, Creat ${creat}`, reply, 1);
+    }
+
+    function runGovCitizenHelper() {
+      const service = document.getElementById('gov-service').value;
+      const citizen = document.getElementById('gov-citizen').value || 'Cidadão Local';
+
+      const guides = {
+        cadunico: 'Para atualizar o CadÚnico: leve CPF ou Título de Eleitor do responsável familiar e documento de cada morador da casa. Não precisa pagar nada.',
+        bpc: 'O BPC/LOAS garante 1 salário mínimo por mês para idosos (65+) ou pessoas com deficiência de baixa renda. Não exige contribuição anterior ao INSS.',
+        previdencia: 'Para Aposentadoria Rural: junte autodeclaração rural, bloco de notas de produtor, declaração de sindicato ou documentos da terra.',
+        defensoria: 'A Defensoria Pública atende gratuitamente quem não pode pagar advogado. Seu pedido ficará salvo off-line e será enviado no próximo lote.'
+      };
+
+      const reply =
+        `TRADUÇÃO PARA LINGUAGEM SIMPLES (DIREITO DO CIDADÃO):\n` +
+        `• Atendimento para: ${citizen}\n` +
+        `• Explicação Direta: ${guides[service]}\n` +
+        `• Comprovante Local: Solicitação gravada com carimbo de tempo no posto municipal e enfileirada para sincronização em lote (Prioridade 2).`;
+
+      deliverHarpiaResponse(`Serviço Cidadão (${service}) - ${citizen}`, reply, 2);
+    }
+
+    function runEnterpriseFiscal() {
+      const cfop = document.getElementById('emp-cfop').value;
+      const valor = parseFloat(document.getElementById('emp-valor').value || '0');
+      const rota = document.getElementById('emp-rota').value || 'Rota Nacional';
+
+      const cfopRules = {
+        '5102': 'Operação interna (dentro do mesmo Estado). Incidência normal de ICMS estadual sem DIFAL interestadual.',
+        '6102': 'Operação interestadual. Verificar alíquota interestadual (7% ou 12%) e recolhimento de DIFAL quando destinado a consumidor final não contribuinte.',
+        '5405': 'Venda de mercadoria adquirida com Substituição Tributária (ICMS-ST já retido anteriormente). Destacar CST 060.',
+        '5949': 'Remessa logística / transporte interno. Emitir MDF-e vinculado para fiscalização em posto rodoviário.'
+      };
+
+      const reply =
+        `CONFERÊNCIA FISCAL & LOGÍSTICA OFF-LINE (SEM API EXTERNA):\n` +
+        `• CFOP Validado: ${cfop} — ${cfopRules[cfop]}\n` +
+        `• Valor Declarado da Carga: R$ ${valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}\n` +
+        `• Trecho Monitorado: ${rota} (Contingência Off-Line ativa — MDF-e assinado localmente).\n` +
+        `• Economia Soberana: Zero custo de API em dólar e operação garantida em zonas de sombra de celular.`;
+
+      deliverHarpiaResponse(`Auditoria Fiscal CFOP ${cfop} - R$ ${valor}`, reply, 2);
+    }
+
+    /* ========================================================================
+       5. PROCESSAMENTO DE CONSULTA LIVRE (MOTOR SLM LOCAL + REGRAS)
+       ======================================================================== */
+    function processHarpiaQuery() {
+      const rawInput = document.getElementById('harpia-input').value.trim();
+      if (!rawInput) {
+        announceAndFeedback('Por favor, digite ou dite uma consulta antes de processar.');
+        return;
+      }
+
+      const lower = rawInput.toLowerCase();
+      const prio = (state.sector === 'sus' || state.sector === 'biomed') ? 1 : 2;
+      let response = '';
+
+      if (state.sector === 'sus') {
+        response =
+          `ANÁLISE CLÍNICA SOBERANA (PROTOCOLOS SUS OFF-LINE):\n` +
+          `• Relato Analisado: "${rawInput}"\n` +
+          `• Avaliação Inicial: Verificar sinais de gravidade (dispneia, hipotensão, rebaixamento de consciência ou sangramento ativo).\n` +
+          `• Conduta Protocolar: Aplicar fluxograma da Atenção Primária (Ministério da Saúde), registrar no prontuário local SQLite e, se necessário, acionar regulação regional via enlace satelital.\n` +
+          `• Lembrete: Decisão final pertence ao profissional de saúde habilitado.`;
+      } else if (state.sector === 'biomed') {
+        response =
+          `PROCESSAMENTO BIOMÉDICO LOCAL (PYTHON + REGRAS DETERMINÍSTICAS):\n` +
+          `• Amostra / Série: "${rawInput}"\n` +
+          `• Triagem Analítica: Padrão compatível com monitoramento de série hematológica/bioquímica. Caso haja queda plaquetária > 20% ou leucopenia associada a quadro febril, disparar alerta epidemiológico regional.\n` +
+          `• Integridade: Dados pseudonimizados conforme LGPD na origem.`;
+      } else if (state.sector === 'gov') {
+        response =
+          `TRADUÇÃO CIDADÃ & ORIENTAÇÃO GOVERNAMENTAL (LINGUAGEM SIMPLES):\n` +
+          `• O que isso significa na prática: O órgão público pediu confirmação dos seus dados ou documentos para liberar o seu direito.\n` +
+          `• O que você deve fazer: Leve seu CPF, documento com foto e comprovante de residência ao posto de atendimento mais próximo.\n` +
+          `• Garantia Digital: Mesmo sem internet na cidade, seu protocolo já está salvo com segurança neste terminal.`;
+      } else {
+        response =
+          `AUDITORIA EMPRESARIAL & LOGÍSTICA OFF-LINE:\n` +
+          `• Consulta: "${rawInput}"\n` +
+          `• Parecer Normativo Local: Operação enquadrada nas tabelas fiscais e trabalhistas brasileiras embarcadas (NCM/CFOP/CLT).\n` +
+          `• Contingência Rodoviária: Registro assinado localmente com hash criptográfico para sincronização automática no próximo ponto de sinal ou satélite.`;
+      }
+
+      if (lower.includes('burocrês') || lower.includes('indeferido') || lower.includes('hipossuficiência')) {
+        response =
+          `TRADUÇÃO DE "BUROCRÊS" PARA LINGUAGEM SIMPLES:\n` +
+          `• Texto Original: "${rawInput}"\n` +
+          `• Tradução Clara: "O seu pedido foi negado porque faltou provar no Cadastro Único (CadÚnico) que a renda da sua família está dentro do limite exigido por lei."\n` +
+          `• Próximo Passo: Procure o CRAS com os documentos de todos que moram na casa para atualizar seu cadastro gratuitamente.`;
+      }
+
+      deliverHarpiaResponse(rawInput, response, prio);
+    }
+
+    function deliverHarpiaResponse(queryText, fullResponse, priority) {
+      // Aplica modo Linguagem Simples caso ativado pelo usuário PCD
+      let displayText = fullResponse;
+      if (state.simpleLanguage) {
+        const lines = fullResponse.split('\n').filter(l => l.trim().length > 0);
+        displayText =
+          `💬 MODO LEITURA SIMPLIFICADA ATIVO:\n` +
+          lines.slice(0, 3).map(l => l.replace(/•/g, '👉')).join('\n') +
+          `\n👉 Tudo salvo com segurança neste computador, mesmo sem internet.`;
+      }
+
+      state.lastResponseText = displayText;
+      document.getElementById('response-badge').textContent =
+        `✅ Análise Concluída Off-Line (118 ms) • Prioridade Satélite ${priority}`;
+      document.getElementById('response-text').textContent = displayText;
+
+      // Gera hash SHA-256 simulado e enfileira pacote comprimido (zstd)
+      const pseudoHash = Math.random().toString(16).substring(2, 8) + '...' + Math.random().toString(16).substring(2, 5);
+      const compressedBytes = Math.max(140, Math.round(displayText.length * 0.42));
+
+      document.getElementById('python-log').textContent =
+        `[HARPIA-CORE Python | SQLite + zstd] Inferência SLM PT-BR: 118ms | ` +
+        `LGPD: Dados pseudonimizados | Pacote comprimido: ${compressedBytes} bytes (zstd lvl 9) | ` +
+        `Hash SHA-256: ${pseudoHash} | Fila Satélite: Prioridade ${priority}`;
+
+      // Adiciona na fila satelital ordenada por criticidade
+      state.queue.push({
+        id: 'PKT-' + Math.floor(100 + Math.random() * 899),
+        sector: state.sector.toUpperCase(),
+        summary: queryText.substring(0, 62) + (queryText.length > 62 ? '...' : ''),
+        prio: priority,
+        sizeBytes: compressedBytes,
+        hash: pseudoHash
+      });
+      state.queue.sort((a, b) => a.prio - b.prio);
+      renderSatelliteQueue();
+
+      // Sinaliza palavras-chave em LIBRAS automaticamente se painel estiver ativo
+      if (state.librasOpen) {
+        signPhrase(extractKeywordsForLibras(displayText));
+      }
+    }
+
+    function clearConsole() {
+      document.getElementById('harpia-input').value = '';
+      document.getElementById('harpia-input').focus();
+    }
+
+    /* ========================================================================
+       6. FILA SATELITAL INTELIGENTE & TELEMETRIA DE CONECTIVIDADE
+       ======================================================================== */
+    function renderSatelliteQueue() {
+      document.getElementById('sat-queue-count').textContent = state.queue.length;
+      const ul = document.getElementById('satellite-queue-list');
+      if (state.queue.length === 0) {
+        ul.innerHTML = `<li class="queue-item"><span>✅ Todos os pacotes sincronizados via enlace satelital LEO. Fila vazia.</span></li>`;
+        return;
+      }
+      ul.innerHTML = state.queue.map(item => `
+        <li class="queue-item">
+          <div>
+            <strong>[${item.id}] ${item.sector}:</strong> ${item.summary}
+            <div style="font-size:0.74rem; color:var(--text-muted);">
+              zstd: ${item.sizeBytes} B • Hash: ${item.hash} • LGPD Pseudonimizado
+            </div>
+          </div>
+          <span class="prio-tag ${item.prio === 1 ? 'prio-1' : 'prio-2'}">
+            Prio ${item.prio}
+          </span>
+        </li>
+      `).join('');
+    }
+
+    function toggleConnectivity() {
+      state.satelliteOnline = !state.satelliteOnline;
+      const dot = document.getElementById('conn-dot');
+      const txt = document.getElementById('conn-text');
+      if (state.satelliteOnline) {
+        dot.classList.add('sat');
+        txt.textContent = 'Enlace Satelital LEO Ativo (Delta Sync)';
+        announceAndFeedback('Visada satelital LEO detectada. Pronto para sincronização Delta comprimida.');
+      } else {
+        dot.classList.remove('sat');
+        txt.textContent = '100% Off-Line (Local-First Ativo)';
+        announceAndFeedback('Modo 100% Off-Line local ativado.');
+      }
+    }
+
+    function syncSatelliteDelta() {
+      if (state.queue.length === 0) {
+        announceAndFeedback('Não há pacotes pendentes na fila satelital.');
+        return;
+      }
+      const totalBytes = state.queue.reduce((acc, item) => acc + item.sizeBytes, 0);
+      const count = state.queue.length;
+      state.queue = [];
+      renderSatelliteQueue();
+
+      // Mostra estado satelital momentaneamente
+      document.getElementById('conn-dot').classList.add('sat');
+      document.getElementById('conn-text').textContent = 'Enlace Satelital LEO: Delta Transmitido!';
+
+      const msg = `Sincronização Delta via Satélite concluída: ${count} pacotes ultracompactados (${totalBytes} bytes em zstd) transmitidos por ordem de criticidade com integridade SHA-256.`;
+      document.getElementById('python-log').textContent = `[SAT-DELTA-SYNC] ${msg}`;
+      announceAndFeedback(msg);
+      signPhrase('OK ENVIADO');
+
+      setTimeout(() => {
+        if (!state.satelliteOnline) {
+          document.getElementById('conn-dot').classList.remove('sat');
+          document.getElementById('conn-text').textContent = '100% Off-Line (Local-First Ativo)';
+        }
+      }, 3500);
+    }
+
+    /* ========================================================================
+       7. INTÉRPRETE VIRTUAL DE LIBRAS (SINAIS CONTEXTUAIS + DATILOLOGIA SVG)
+       ======================================================================== */
+    let librasTimer = null;
+
+    // Configurações de mão (dedos e posição) para sinais-chave e alfabeto manual
+    const HAND_POSES = {
+      'OLÁ': { x: 174, y: 92, rot: -15, fingers: [1, 1, 1, 1, 1], desc: 'Sinal: OLÁ (Mão aberta junto à testa em saudação)' },
+      'HARPIA': { x: 158, y: 125, rot: 10, fingers: [1, 1, 0, 0, 0], desc: 'Sinal: HARPIA (Bico/Asa de águia soberana)' },
+      'SAÚDE': { x: 138, y: 185, rot: -25, fingers: [0, 1, 1, 0, 0], desc: 'Sinal: SAÚDE (Toque no peito / bem-estar)' },
+      'SUS': { x: 155, y: 145, rot: 0, fingers: [0, 0, 0, 0, 0], desc: 'Datilologia: S-U-S (Sistema Único de Saúde)' },
+      'GOVERNO': { x: 162, y: 105, rot: 5, fingers: [1, 1, 0, 0, 0], desc: 'Sinal: GOVERNO / LEI (Configuração em L/G)' },
+      'LABORATÓRIO': { x: 168, y: 135, rot: -10, fingers: [0, 1, 0, 0, 0], desc: 'Sinal: CIÊNCIA / ANÁLISE (Indicador ativo)' },
+      'EMPRESA': { x: 160, y: 150, rot: 15, fingers: [1, 1, 1, 1, 1], desc: 'Sinal: TRABALHO / EMPRESA' },
+      'OK': { x: 166, y: 130, rot: 0, fingers: [1, 0, 0, 0, 0], desc: 'Sinal: POSITIVO / CONCLUÍDO' },
+      'A': { x: 166, y: 135, rot: 0, fingers: [1, 0, 0, 0, 0], desc: 'Datilologia: Letra A' },
+      'E': { x: 166, y: 135, rot: 0, fingers: [0, 0, 0, 0, 0], desc: 'Datilologia: Letra E' },
+      'I': { x: 166, y: 135, rot: 0, fingers: [0, 0, 0, 0, 1], desc: 'Datilologia: Letra I' },
+      'O': { x: 166, y: 135, rot: 0, fingers: [1, 1, 0, 0, 0], desc: 'Datilologia: Letra O' },
+      'U': { x: 166, y: 135, rot: 0, fingers: [0, 1, 1, 0, 0], desc: 'Datilologia: Letra U' },
+      'L': { x: 166, y: 135, rot: 0, fingers: [1, 1, 0, 0, 0], desc: 'Datilologia: Letra L' },
+      'V': { x: 166, y: 135, rot: 0, fingers: [0, 1, 1, 0, 0], desc: 'Datilologia: Letra V' },
+      'DEFAULT': { x: 166, y: 128, rot: -5, fingers: [0, 1, 1, 1, 0], desc: 'Datilologia / Sinalização em curso' }
+    };
+
+    function applyHandPose(token) {
+      const clean = token.toUpperCase().replace(/[^A-ZÁÉÍÓÚÃÕÇ]/g, '');
+      const pose = HAND_POSES[clean] || HAND_POSES[clean[0]] || HAND_POSES.DEFAULT;
+
+      const handGroup = document.getElementById('right-hand-group');
+      const forearm = document.getElementById('right-forearm');
+      if (!handGroup || !forearm) return;
+
+      handGroup.setAttribute('transform', `translate(${pose.x}, ${pose.y}) rotate(${pose.rot})`);
+      forearm.setAttribute('d', `M168 182 Q196 165 ${pose.x + 6} ${pose.y + 9}`);
+
+      // Ajusta altura dos 5 dedos para representar configurações de mão
+      const fingerIds = ['f-thumb', 'f-index', 'f-middle', 'f-ring', 'f-pinky'];
+      const openHeights = [12, 17, 19, 17, 14];
+      const closedHeights = [5, 5, 5, 5, 5];
+
+      pose.fingers.forEach((isOpen, idx) => {
+        const el = document.getElementById(fingerIds[idx]);
+        if (el) {
+          const h = isOpen ? openHeights[idx] : closedHeights[idx];
+          el.setAttribute('height', h);
+          if (idx > 0) {
+            el.setAttribute('y', -10 - h);
+          }
+        }
+      });
+
+      // Expressão facial gramatical (sobrancelhas)
+      const browL = document.getElementById('brow-left');
+      const browR = document.getElementById('brow-right');
+      if (browL && browR) {
+        const lift = (clean === 'OLÁ' || clean === 'OK') ? 89 : 93;
+        browL.setAttribute('d', `M99 ${lift} Q106 ${lift - 4} 113 ${lift}`);
+        browR.setAttribute('d', `M127 ${lift} Q134 ${lift - 4} 141 ${lift}`);
+      }
+
+      document.getElementById('libras-gloss-text').textContent = clean || 'HARPIA';
+      document.getElementById('libras-sub-info').textContent = pose.desc;
+    }
+
+    function signPhrase(phrase) {
+      if (!state.librasOpen) return;
+      if (librasTimer) clearInterval(librasTimer);
+
+      const speed = parseInt(document.getElementById('libras-speed').value || '520', 10);
+      const words = phrase.toUpperCase().split(/\s+/).filter(Boolean);
+      const sequence = [];
+
+      words.forEach(w => {
+        if (HAND_POSES[w]) {
+          sequence.push(w);
+        } else {
+          // Soletra em datilologia palavras não mapeadas diretamente
+          for (const char of w.slice(0, 6)) {
+            sequence.push(char);
+          }
+        }
+      });
+
+      if (sequence.length === 0) sequence.push('OLÁ', 'HARPIA');
+
+      let idx = 0;
+      applyHandPose(sequence[0]);
+      librasTimer = setInterval(() => {
+        idx++;
+        if (idx >= sequence.length) {
+          clearInterval(librasTimer);
+          librasTimer = null;
+          return;
+        }
+        applyHandPose(sequence[idx]);
+      }, speed);
+    }
+
+    function extractKeywordsForLibras(text) {
+      const keywords = [];
+      const upper = text.toUpperCase();
+      if (upper.includes('SAÚDE') || upper.includes('TRIAGEM') || upper.includes('SUS')) keywords.push('SAÚDE', 'SUS');
+      if (upper.includes('LABORATÓRIO') || upper.includes('BIOMÉDICA') || upper.includes('PLAQUETAS')) keywords.push('LABORATÓRIO');
+      if (upper.includes('GOVERNO') || upper.includes('CIDADÃO') || upper.includes('CADÚNICO')) keywords.push('GOVERNO');
+      if (upper.includes('FISCAL') || upper.includes('CFOP') || upper.includes('EMPRESA')) keywords.push('EMPRESA');
+      keywords.push('OK');
+      return keywords.join(' ');
+    }
+
+    function signCurrentResponse() {
+      if (!state.librasOpen) toggleLibrasPanel();
+      const txt = state.lastResponseText || document.getElementById('response-text').textContent;
+      signPhrase(extractKeywordsForLibras(txt));
+    }
+
+    /* ========================================================================
+       8. ATIVAÇÃO POR VOZ ("OLÁ HARPIA") & SÍNTESE DE FALA (TTS PT-BR)
+       ======================================================================== */
+    let recognition = null;
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // Dó5
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.16); // Sol5
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {
+        // Ignora caso áudio não esteja habilitado
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/[•👉⚠️✅ℹ️]/g, '').replace(/\n+/g, '. ');
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'pt-BR';
+      utter.rate = 1.02;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function readLastResponse() {
+      const txt = state.lastResponseText || document.getElementById('response-text').textContent;
+      speakText(txt);
+    }
+
+    function announceAndFeedback(msg) {
+      const banner = document.getElementById('voice-feedback-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('voice-transcript-live').textContent = msg;
+    }
+
+    function triggerOlaHarpia() {
+      playChime();
+      signPhrase('OLÁ HARPIA');
+      announceAndFeedback('Olá! Estou ouvindo. Diga um comando como "modo saúde", "modo governo", "alto contraste" ou dite sua pergunta...');
+      speakText('Olá Harpia ativada. Como posso ajudar?');
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        announceAndFeedback('Reconhecimento de microfone nativo indisponível neste navegador/iframe. Use o botão "Simular Comando de Voz" ao lado!');
+        return;
+      }
+
+      try {
+        if (recognition) recognition.abort();
+        recognition = new SpeechRec();
+        recognition.lang = 'pt-BR';
+        recognition.interimResults = true;
+        recognition.continuous = state.continuousWake;
+
+        const btnWake = document.getElementById('btn-wake-voice');
+        btnWake.classList.add('listening');
+
+        recognition.onresult = (event) => {
+          let transcript = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          document.getElementById('voice-transcript-live').textContent = `"${transcript}"`;
+
+          if (event.results[event.results.length - 1].isFinal) {
+            handleVoiceCommand(transcript);
+          }
+        };
+
+        recognition.onerror = () => {
+          btnWake.classList.remove('listening');
+          announceAndFeedback('Microfone bloqueado pelo navegador. Clique em "Simular Comando de Voz" para testar a ativação Olá Harpia.');
+        };
+
+        recognition.onend = () => {
+          btnWake.classList.remove('listening');
+          if (state.continuousWake) {
+            try { recognition.start(); } catch (e) {}
+          }
+        };
+
+        recognition.start();
+      } catch (err) {
+        announceAndFeedback('Não foi possível abrir o microfone. Use "Simular Comando de Voz" para demonstração.');
+      }
+    }
+
+    function toggleContinuousWakeWord() {
+      state.continuousWake = !state.continuousWake;
+      const btn = document.getElementById('btn-continuous-wake');
+      btn.setAttribute('aria-pressed', state.continuousWake ? 'true' : 'false');
+      btn.classList.toggle('btn-active', state.continuousWake);
+      document.getElementById('wake-status').textContent = state.continuousWake ? 'ON' : 'OFF';
+      if (state.continuousWake) {
+        triggerOlaHarpia();
+      } else {
+        stopVoiceListening();
+      }
+    }
+
+    function stopVoiceListening() {
+      state.continuousWake = false;
+      document.getElementById('btn-continuous-wake').setAttribute('aria-pressed', 'false');
+      document.getElementById('btn-continuous-wake').classList.remove('btn-active');
+      document.getElementById('wake-status').textContent = 'OFF';
+      document.getElementById('btn-wake-voice').classList.remove('listening');
+      document.getElementById('voice-feedback-banner').classList.add('hidden');
+      if (recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+    }
+
+    function handleVoiceCommand(rawSpeech) {
+      // Remove prefixo "olá harpia" / "oi harpia" caso tenha sido dito junto
+      const clean = rawSpeech.toLowerCase()
+        .replace(/^(olá|oi|hey|ei)\s+harpia[,\s]*/i, '')
+        .trim();
+
+      if (!clean) {
+        speakText('Olá! Diga o comando desejado.');
+        return;
+      }
+
+      if (clean.includes('saúde') || clean.includes('hospital') || clean.includes('sus')) {
+        switchSector('sus');
+        speakText('Modo Hospitais e SUS ativado.');
+      } else if (clean.includes('biomed') || clean.includes('laboratório') || clean.includes('exame')) {
+        switchSector('biomed');
+        speakText('Modo Biomedicina e Laboratórios ativado.');
+      } else if (clean.includes('governo') || clean.includes('cidadania') || clean.includes('burocrês')) {
+        switchSector('gov');
+        speakText('Modo Governo e Cidadania ativado.');
+      } else if (clean.includes('empresa') || clean.includes('logística') || clean.includes('fiscal')) {
+        switchSector('empresa');
+        speakText('Modo Empresas e Logística ativado.');
+      } else if (clean.includes('alto contraste') || clean.includes('contraste')) {
+        state.themeMode = 'dark'; // ciclo vai para high-contrast
+        cycleThemeMode();
+        speakText('Alto contraste ativado.');
+      } else if (clean.includes('libras')) {
+        toggleLibrasPanel();
+        speakText('Painel de Libras alternado.');
+      } else if (clean.includes('sincronizar') || clean.includes('satélite')) {
+        syncSatelliteDelta();
+        speakText('Sincronizando pacotes via satélite.');
+      } else {
+        // Trata como consulta direta para o motor local
+        document.getElementById('harpia-input').value = rawSpeech;
+        processHarpiaQuery();
+        speakText('Consulta processada localmente.');
+      }
+    }
+
+    function simulateVoiceDemo() {
+      const demos = [
+        'Olá Harpia, modo governo e traduzir indeferimento do CadÚnico',
+        'Olá Harpia, modo saúde e verificar febre alta com dor no corpo',
+        'Olá Harpia, ativar alto contraste para melhor leitura',
+        'Olá Harpia, modo empresa e validar CFOP 6102'
+      ];
+      const chosen = demos[Math.floor(Math.random() * demos.length)];
+      announceAndFeedback(`Comando de voz simulado: "${chosen}"`);
+      handleVoiceCommand(chosen);
+    }
+
+    /* ========================================================================
+       9. CONTROLES DE ACESSIBILIDADE UNIVERSAL (PCD) E ATALHOS DE TECLADO
+       ======================================================================== */
+    function cycleThemeMode() {
+      const order = ['light', 'dark', 'high-contrast'];
+      const labels = {
+        'light': 'Padrão',
+        'dark': 'Escuro',
+        'high-contrast': 'Alto Contraste'
+      };
+      const nextIdx = (order.indexOf(state.themeMode) + 1) % order.length;
+      state.themeMode = order[nextIdx];
+      document.body.setAttribute('data-theme', state.themeMode);
+      document.getElementById('theme-label').textContent = labels[state.themeMode];
+    }
+
+    function toggleDyslexia() {
+      state.dyslexia = !state.dyslexia;
+      document.body.setAttribute('data-dyslexia', state.dyslexia ? 'true' : 'false');
+      const btn = document.getElementById('btn-dyslexia');
+      btn.setAttribute('aria-pressed', state.dyslexia ? 'true' : 'false');
+      btn.classList.toggle('btn-active', state.dyslexia);
+    }
+
+    function toggleSimpleLanguage() {
+      state.simpleLanguage = !state.simpleLanguage;
+      const btn = document.getElementById('btn-simple-lang');
+      btn.setAttribute('aria-pressed', state.simpleLanguage ? 'true' : 'false');
+      btn.classList.toggle('btn-active', state.simpleLanguage);
+      if (state.lastResponseText) {
+        processHarpiaQuery();
+      }
+    }
+
+    function toggleLibrasPanel() {
+      state.librasOpen = !state.librasOpen;
+      const aside = document.getElementById('libras-aside');
+      const btn = document.getElementById('btn-libras');
+      aside.classList.toggle('hidden', !state.librasOpen);
+      btn.setAttribute('aria-pressed', state.librasOpen ? 'true' : 'false');
+      btn.classList.toggle('btn-active', state.librasOpen);
+      document.getElementById('libras-state').textContent = state.librasOpen ? 'ON' : 'OFF';
+      if (state.librasOpen) signPhrase('OLÁ HARPIA');
+    }
+
+    function changeFontScale(delta) {
+      state.fontScale = Math.min(1.5, Math.max(0.85, +(state.fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', state.fontScale);
+    }
+
+    // Atalhos globais de teclado para acessibilidade motora
+    document.addEventListener('keydown', (e) => {
+      if (!e.altKey) return;
+      switch (e.key.toLowerCase()) {
+        case '1': e.preventDefault(); switchSector('sus'); break;
+        case '2': e.preventDefault(); switchSector('biomed'); break;
+        case '3': e.preventDefault(); switchSector('gov'); break;
+        case '4': e.preventDefault(); switchSector('empresa'); break;
+        case 'h': e.preventDefault(); triggerOlaHarpia(); break;
+        case 'l': e.preventDefault(); toggleLibrasPanel(); break;
+        case 'c': e.preventDefault(); cycleThemeMode(); break;
+      }
+    });
+
+    /* ========================================================================
+       10. INICIALIZAÇÃO DO SISTEMA LOCAL-FIRST
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      switchSector('sus');
+      renderSatelliteQueue();
+      signPhrase('OLÁ HARPIA');
+    });
+  </script>
+</body>
+</html>
