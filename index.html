@@ -1,574 +1,384 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HARPIA — Inteligência Artificial Soberana Brasileira Off-Line</title>
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --secondary: #0369a1;
-      --accent: #059669;
-      --bg-page: #f0fdf4;
-      --bg-card: #ffffff;
-      --bg-subtle: #ecfdf5;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-on-primary: #ffffff;
-      --border-color: #cbd5e1;
-      --focus-ring: #f59e0b;
-      --badge-bg: #d1fae5;
-      --badge-text: #065f46;
-      --danger: #dc2626;
-      --warning: #d97706;
-      --success: #16a34a;
-      --font-scale: 1;
-      --radius: 14px;
-      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARPIA — Inteligência Artificial Brasileira</title>
 
-    [data-sector="biomed"] {
-      --primary: #4338ca;
-      --primary-dark: #312e81;
-      --primary-light: #e0e7ff;
-      --secondary: #6d28d9;
-      --accent: #7c3aed;
-      --bg-page: #f5f3ff;
-      --bg-card: #ffffff;
-      --bg-subtle: #eef2ff;
-      --badge-bg: #ede9fe;
-      --badge-text: #4c1d95;
-    }
-
-    [data-sector="gov"] {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-light: #dbeafe;
-      --secondary: #ca8a04;
-      --accent: #15803d;
-      --bg-page: #eff6ff;
-      --bg-card: #ffffff;
-      --bg-subtle: #fefce8;
-      --badge-bg: #fef08a;
-      --badge-text: #713f12;
-    }
-
-    [data-sector="empresa"] {
-      --primary: #b45309;
-      --primary-dark: #78350f;
-      --primary-light: #fef3c7;
-      --secondary: #1e293b;
-      --accent: #d97706;
-      --bg-page: #fffbeb;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --badge-bg: #fde68a;
-      --badge-text: #78350f;
-    }
-
-    [data-theme="dark"] {
-      --bg-page: #0b1120;
-      --bg-card: #1e293b;
-      --bg-subtle: #0f172a;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border-color: #334155;
-      --primary-light: #1e293b;
-      --badge-bg: #334155;
-      --badge-text: #f8fafc;
-      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
-    }
-
-    [data-theme="high-contrast"] {
-      --primary: #ffff00 !important;
-      --primary-dark: #e6e600 !important;
-      --primary-light: #1a1a1a !important;
-      --secondary: #00ffff !important;
-      --accent: #00ff00 !important;
-      --bg-page: #000000 !important;
-      --bg-card: #000000 !important;
-      --bg-subtle: #111111 !important;
-      --text-main: #ffffff !important;
-      --text-muted: #ffff00 !important;
-      --text-on-primary: #000000 !important;
-      --border-color: #ffff00 !important;
-      --focus-ring: #00ffff !important;
-      --badge-bg: #ffff00 !important;
-      --badge-text: #000000 !important;
-      --shadow: none !important;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.55;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    :focus-visible { outline: 4px solid var(--focus-ring) !important; outline-offset: 3px !important; }
-
-    header.harpia-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: var(--text-on-primary);
-      padding: 1rem 1.25rem;
-      border-bottom: 3px solid var(--border-color);
-      box-shadow: var(--shadow);
-    }
-
-    .header-container {
-      max-width: 1380px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-
-    .brand-box { display: flex; align-items: center; gap: 0.85rem; }
-    .brand-logo {
-      width: 52px; height: 52px; background: rgba(255, 255, 255, 0.16);
-      border: 2px solid currentColor; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .brand-title h1 { margin: 0; font-size: 1.45rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .brand-badge { font-size: 0.72rem; background: rgba(255, 255, 255, 0.22); padding: 0.2rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; text-transform: uppercase; }
-    .brand-title p { margin: 0.15rem 0 0; font-size: 0.85rem; opacity: 0.95; }
-
-    .telemetry-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
-    .telemetry-pill {
-      background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 0.45rem 0.75rem; border-radius: 10px; font-size: 0.82rem; display: flex; align-items: center; gap: 0.45rem;
-    }
-    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #4ade80; display: inline-block; }
-    .status-dot.sat { background: #38bdf8; animation: pulse 1.4s infinite; }
-
-    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.7; } }
-
-    .a11y-toolbar {
-      background: var(--bg-card); border-bottom: 2px solid var(--border-color);
-      padding: 0.65rem 1.25rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-    .a11y-container { max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
-    .a11y-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-
-    .btn {
-      font-family: inherit; font-size: 0.86rem; font-weight: 600; padding: 0.5rem 0.85rem;
-      border-radius: 10px; border: 2px solid var(--border-color); background: var(--bg-card);
-      color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.4rem; min-height: 42px; transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .btn:hover { border-color: var(--primary); background: var(--bg-subtle); }
-    .btn-primary { background: var(--primary); color: var(--text-on-primary); border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-active { background: var(--primary); color: var(--text-on-primary); border-color: var(--primary); }
-    .btn-voice { background: linear-gradient(135deg, #059669, #0284c7); color: #ffffff; border: 2px solid transparent; font-weight: 700; }
-    .btn-voice.listening { background: #dc2626; color: #ffffff; animation: pulse 1.2s infinite; }
-
-    .main-wrapper { max-width: 1380px; margin: 1.25rem auto; padding: 0 1.25rem 3rem; }
-    .sector-switcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; margin-bottom: 1.5rem; }
-    .sector-card-btn {
-      text-align: left; padding: 0.95rem 1.1rem; border-radius: var(--radius); border: 2px solid var(--border-color);
-      background: var(--bg-card); color: var(--text-main); cursor: pointer; display: flex; flex-direction: column; gap: 0.3rem; box-shadow: var(--shadow);
-    }
-    .sector-card-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .sector-card-btn[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 3px var(--primary); }
-    [data-theme="dark"] .sector-card-btn[aria-pressed="true"] { background: #1e293b; }
-
-    .sector-header-row { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 1rem; }
-    .sector-kbd { font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 6px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border-color); }
-    .sector-desc { font-size: 0.82rem; color: var(--text-muted); }
-
-    .workspace-grid { display: grid; grid-template-columns: 1fr 370px; gap: 1.25rem; align-items: start; }
-    @media (max-width: 1024px) { .workspace-grid { grid-template-columns: 1fr; } }
-
-    .card { background: var(--bg-card); border: 2px solid var(--border-color); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
-    .card-title {
-      margin: 0 0 0.85rem; font-size: 1.15rem; font-weight: 800; color: var(--primary);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-      border-bottom: 2px solid var(--bg-subtle); padding-bottom: 0.6rem;
-    }
-
-    .sector-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 0.85rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
-    .form-group label { font-size: 0.83rem; font-weight: 700; }
-    input[type="text"], input[type="number"], select, textarea {
-      font-family: inherit; font-size: 0.95rem; padding: 0.65rem 0.8rem; border-radius: 10px;
-      border: 2px solid var(--border-color); background: var(--bg-page); color: var(--text-main); width: 100%;
-    }
-    textarea { min-height: 100px; resize: vertical; }
-
-    .quick-prompts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
-    .chip-btn {
-      background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--primary);
-      border-radius: 999px; padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    }
-    .chip-btn:hover { background: var(--primary); color: var(--text-on-primary); }
-
-    .response-box { background: var(--bg-subtle); border: 2px solid var(--primary); border-radius: var(--radius); padding: 1.1rem; margin-top: 1rem; }
-    .response-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
-    .response-content { font-size: 0.98rem; white-space: pre-line; }
-
-    .python-telemetry-box {
-      margin-top: 0.9rem; background: #0f172a; color: #38bdf8; font-family: monospace;
-      font-size: 0.78rem; padding: 0.75rem; border-radius: 10px; border: 1px solid #334155; overflow-x: auto;
-    }
-
-    .libras-panel { position: sticky; top: 76px; border: 3px solid var(--primary); }
-    .libras-stage {
-      background: linear-gradient(180deg, var(--bg-subtle), var(--bg-page));
-      border: 2px solid var(--border-color); border-radius: 12px; padding: 0.75rem;
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-    }
-    .libras-gloss-badge {
-      background: var(--primary); color: var(--text-on-primary); font-weight: 800; font-size: 0.92rem;
-      padding: 0.35rem 0.9rem; border-radius: 999px; margin-bottom: 0.5rem; letter-spacing: 0.06em;
-    }
-    .libras-letter-box { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem; font-weight: 700; }
-
-    @keyframes avatarBreathe { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
-    .avatar-torso { animation: avatarBreathe 3.2s ease-in-out infinite; }
-
-    .queue-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; max-height: 200px; overflow-y: auto; }
-    .queue-item { padding: 0.65rem 0.8rem; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-color); font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; }
-    .prio-tag { font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 6px; font-size: 0.72rem; }
-    .prio-1 { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
-    .prio-2 { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
-
-    .voice-banner {
-      background: var(--primary-dark); color: var(--text-on-primary); padding: 0.65rem 1rem;
-      border-radius: 10px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; border: 2px solid var(--focus-ring);
-    }
-    .hidden { display: none !important; }
-    footer { text-align: center; padding: 1.5rem; font-size: 0.83rem; color: var(--text-muted); border-top: 1px solid var(--border-color); }
-  </style>
+<style>
+:root {
+  --bg: #07111f;
+  --panel: #101f32;
+  --panel2: #172b42;
+  --primary: #00d5b0;
+  --blue: #4aa8ff;
+  --text: #edf7ff;
+  --muted: #9bb0c5;
+  --border: rgba(255,255,255,.1);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: #091726;
+}
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--primary);
+}
+.status { color: var(--primary); font-size: 13px; }
+.layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: calc(100vh - 70px);
+}
+nav {
+  padding: 20px 14px;
+  border-right: 1px solid var(--border);
+}
+nav button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  text-align: left;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+nav button:hover, nav button.active {
+  background: var(--panel2);
+  color: var(--primary);
+  border-color: var(--border);
+}
+main { padding: 30px; max-width: 1100px; width: 100%; }
+.page { display: none; }
+.page.active { display: block; }
+h1 { margin-top: 0; font-size: 28px; }
+.subtitle { color: var(--muted); line-height: 1.6; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 20px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #091726;
+  color: white;
+  outline: none;
+  font: inherit;
+}
+textarea { min-height: 110px; resize: vertical; }
+button.action {
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #06221e;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+button.secondary {
+  background: var(--blue);
+  color: #061a2b;
+}
+.avatar-area {
+  min-height: 250px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(circle, #1b4260, #091726);
+  border-radius: 14px;
+  margin: 15px 0;
+}
+.avatar {
+  font-size: 100px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+.chat-box {
+  height: 330px;
+  overflow-y: auto;
+  background: #091726;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+}
+.message {
+  padding: 11px 14px;
+  border-radius: 12px;
+  margin: 9px 0;
+  max-width: 85%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.user { background: #075b55; margin-left: auto; }
+.bot { background: #20364e; }
+.chat-input { display: flex; gap: 10px; margin-top: 12px; }
+.chat-input input { flex: 1; }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 14px;
+}
+.service {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 13px;
+}
+.service h3 { color: var(--primary); }
+footer { color: var(--muted); font-size: 12px; margin-top: 35px; }
+@media(max-width:700px) {
+  .layout { grid-template-columns: 1fr; }
+  nav {
+    display: flex;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    gap: 5px;
+  }
+  nav button { min-width: max-content; width: auto; }
+  main { padding: 20px 14px; }
+  header { padding: 16px; }
+}
+</style>
 </head>
-<body data-sector="sus" data-theme="light">
-  <header class="harpia-header">
-    <div class="header-container">
-      <div class="brand-box">
-        <div class="brand-logo">
-          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
-            <path d="M32 6L12 18V34C12 46.5 20.5 55.8 32 59C43.5 55.8 52 46.5 52 34V18L32 6Z" stroke="currentColor" stroke-width="4" fill="rgba(255,255,255,0.12)"/>
-            <path d="M20 34C24 26 28 24 32 24C36 24 40 26 44 34L32 45L20 34Z" fill="currentColor"/>
-            <circle cx="32" cy="18" r="4" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="brand-title">
-          <h1>HARPIA <span class="brand-badge">IA Soberana Brasileira</span></h1>
-          <p id="header-subtitle">Operação 100% Off-Line Local-First • Módulo de Serviço & Chat Convencional</p>
-        </div>
-      </div>
-      <div class="telemetry-bar">
-        <div class="telemetry-pill">
-          <span class="status-dot"></span>
-          <span>100% Off-Line Ativo</span>
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <nav class="a11y-toolbar">
-    <div class="a11y-container">
-      <div class="a11y-group">
-        <button type="button" id="btn-wake-voice" class="btn btn-voice" onclick="triggerOlaHarpia()">🎙️ "Olá Harpia" (Voz Fixa PT-BR)</button>
-      </div>
-      <div class="a11y-group">
-        <button type="button" id="btn-libras" class="btn btn-active" onclick="toggleLibrasPanel()">🤟 LIBRAS: <span id="libras-state">ON</span></button>
-        <button type="button" class="btn" onclick="cycleThemeMode()">🌓 Tema</button>
-        <button type="button" class="btn" onclick="readLastResponse()">🔊 Ouvir Voz Fixa</button>
-      </div>
-    </div>
-  </nav>
+<body>
+<header>
+  <div class="logo">HARPIA</div>
+  <div class="status">● Sistema demonstrativo</div>
+</header>
 
-  <main class="main-wrapper">
-    <div id="voice-feedback-banner" class="voice-banner hidden">
-      <div><strong>🎙️ HARPIA Ouvindo:</strong> <span id="voice-transcript-live">Diga algo...</span></div>
-      <button type="button" class="btn" style="padding:4px 10px; font-size:0.78rem;" onclick="stopVoiceListening()">Fechar</button>
-    </div>
+<div class="layout">
+<nav>
+  <button class="active" onclick="showPage('inicio',this)">⌂ Início</button>
+  <button onclick="showPage('libras',this)">♧ Tradutor Libras</button>
+  <button onclick="showPage('voz',this)">♫ Assistente de voz</button>
+  <button onclick="showPage('servicos',this)">▦ Serviços</button>
+  <button onclick="showPage('chat',this)">▤ Chat</button>
+</nav>
 
-    <!-- SELETOR DE MÓDULOS -->
-    <section>
-      <div class="sector-switcher">
-        <button type="button" class="sector-card-btn" data-target="sus" aria-pressed="true" onclick="switchSector('sus')">
-          <div class="sector-header-row"><span>🏥 Módulo de Serviço (Saúde/SUS)</span></div>
-          <span class="sector-desc">Triagem e protocolos clínicos estruturados.</span>
-        </button>
-        <button type="button" class="sector-card-btn" data-target="chat" aria-pressed="false" onclick="switchSector('chat')">
-          <div class="sector-header-row"><span>💬 Chat Convencional (Livre)</span></div>
-          <span class="sector-desc">Conversa aberta com assistente de IA, tradução e tiragem de dúvidas.</span>
-        </button>
-        <button type="button" class="sector-card-btn" data-target="gov" aria-pressed="false" onclick="switchSector('gov')">
-          <div class="sector-header-row"><span>🏛️ Governo & Cidadania</span></div>
-          <span class="sector-desc">Tradutor de bucrês e guias de cidadania.</span>
-        </button>
-        <button type="button" class="sector-card-btn" data-target="empresa" aria-pressed="false" onclick="switchSector('empresa')">
-          <div class="sector-header-row"><span>🚛 Empresas & Logística</span></div>
-          <span class="sector-desc">Auditoria fiscal e rotas off-line.</span>
-        </button>
-      </div>
-    </section>
+<main>
+<section id="inicio" class="page active">
+  <h1>Bem-vindo à HARPIA</h1>
+  <p class="subtitle">Inteligência artificial brasileira, acessível e sustentável.</p>
+  <div class="panel">
+    <h2>Tecnologia para todos.</h2>
+    <p class="subtitle">A HARPIA reúne ferramentas de comunicação, acessibilidade e atendimento em uma única plataforma.</p>
+  </div>
+  <div class="service-grid">
+    <div class="service"><h3>Libras</h3><p>Área de demonstração para comunicação acessível.</p></div>
+    <div class="service"><h3>Voz</h3><p>Leitura de textos utilizando a voz do navegador.</p></div>
+    <div class="service"><h3>Atendimento</h3><p>Acesso rápido a serviços e informações.</p></div>
+    <div class="service"><h3>Chat</h3><p>Comunicação por mensagens de texto.</p></div>
+  </div>
+</section>
 
-    <div class="workspace-grid">
-      <!-- CONSOLE PRINCIPAL DE ESCRITA E CHAT -->
+<section id="libras" class="page">
+  <h1>Tradutor de Libras</h1>
+  <p class="subtitle">Digite uma mensagem para preparar a demonstração de tradução.</p>
+  <div class="panel">
+    <label for="librasText">Texto para tradução</label>
+    <textarea id="librasText" placeholder="Digite sua mensagem aqui..."></textarea>
+    <button class="action" onclick="prepareLibras()">Preparar tradução</button>
+    <div class="avatar-area">
       <div>
-        <section class="card">
-          <h2 id="sector-module-title" class="card-title">
-            <span id="module-heading-text">Módulo de Serviço e Escrita para LIBRAS</span>
-          </h2>
-          <div id="dynamic-sector-tools"></div>
-        </section>
-
-        <section class="card">
-          <h2 class="card-title">
-            <span>✍️ Escreva aqui (Traduzido para LIBRAS em tempo real e Voz Fixa)</span>
-          </h2>
-          <div class="quick-prompts" id="quick-prompts-container"></div>
-          <div class="form-group">
-            <label for="harpia-input">Digite o texto para o bonequinho gesticular e a voz falar:</label>
-            <textarea id="harpia-input" oninput="onLiveTyping(this.value)" placeholder="Digite qualquer coisa aqui. O avatar em LIBRAS acompanhará cada palavra digitada..."></textarea>
-          </div>
-          <div style="display:flex; gap:0.65rem; margin-top:0.85rem;">
-            <button type="button" class="btn btn-primary" onclick="processHarpiaQuery()">⚡ Processar Resposta (Voz + LIBRAS)</button>
-            <button type="button" class="btn" onclick="clearConsole()">🗑️ Limpar</button>
-          </div>
-
-          <div id="response-area" class="response-box">
-            <div class="response-header">
-              <strong id="response-badge">✅ Pronto</strong>
-              <button type="button" class="btn" style="padding:4px 10px; font-size:0.78rem;" onclick="readLastResponse()">🔊 Ouvir em Voz Fixa</button>
-            </div>
-            <div id="response-text" class="response-content">
-              Digite qualquer texto na caixa acima. O avatar em LIBRAS fará a datilologia e gesticulação imediata, e a voz fixa em português fará a leitura!
-            </div>
-            <div id="python-log" class="python-telemetry-box">
-              [HARPIA-CORE] Voz Fixa (SpeechSynthesis pt-BR) ativa | Intérprete LIBRAS Sincronizado.
-            </div>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2 class="card-title"><span>🛰️ Fila Satélite / Histórico Local</span></h2>
-          <ul id="satellite-queue-list" class="queue-list"></ul>
-        </section>
+        <div class="avatar" id="avatar">🧑‍🦱</div>
+        <p id="avatarStatus">Avatar aguardando mensagem</p>
       </div>
-
-      <!-- INTÉRPRETE VIRTUAL DE LIBRAS (BONEQUINHO) -->
-      <aside id="libras-aside" class="card libras-panel">
-        <h2 class="card-title" style="font-size:1.05rem;">
-          <span>🤟 Intérprete LIBRAS (Bonequinho)</span>
-        </h2>
-        <div class="libras-stage">
-          <div class="libras-gloss-badge" id="libras-gloss-text">OLÁ HARPIA</div>
-          <svg id="libras-avatar-svg" width="240" height="255" viewBox="0 0 240 255">
-            <circle cx="120" cy="125" r="102" fill="var(--primary-light)" opacity="0.55"/>
-            <g class="avatar-torso">
-              <path d="M58 245 C58 185, 82 168, 120 168 C158 168, 182 185, 182 245 Z" fill="var(--primary)" stroke="var(--text-main)" stroke-width="2.5"/>
-              <path d="M98 168 L120 192 L142 168" fill="none" stroke="#ffffff" stroke-width="3"/>
-              <circle cx="148" cy="204" r="9" fill="rgba(255,255,255,0.25)" stroke="#ffffff" stroke-width="1.5"/>
-              <rect x="108" y="142" width="24" height="30" rx="10" fill="#eab696" stroke="var(--text-main)" stroke-width="2"/>
-              <g id="avatar-head">
-                <ellipse cx="120" cy="105" rx="34" ry="42" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="2.5"/>
-                <path d="M86 98 C84 62, 156 62, 154 98 C150 76, 90 76, 86 98 Z" fill="#1e293b"/>
-                <path id="brow-left" d="M99 93 Q106 89 113 93" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
-                <path id="brow-right" d="M127 93 Q134 89 141 93" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="106" cy="102" r="3.5" fill="#0f172a"/>
-                <circle cx="134" cy="102" r="3.5" fill="#0f172a"/>
-                <path id="avatar-mouth" d="M111 124 Q120 131 129 124" fill="none" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round"/>
-              </g>
-            </g>
-            <g id="arm-left">
-              <path d="M72 182 Q48 205 68 228" fill="none" stroke="var(--primary-dark)" stroke-width="16" stroke-linecap="round"/>
-              <circle cx="72" cy="228" r="11" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="2"/>
-            </g>
-            <g id="arm-right">
-              <path id="right-forearm" d="M168 182 Q196 165 172 135" fill="none" stroke="var(--primary-dark)" stroke-width="16" stroke-linecap="round"/>
-              <g id="right-hand-group" transform="translate(166, 126)">
-                <rect x="-11" y="-12" width="22" height="24" rx="7" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="2"/>
-                <rect id="f-thumb" x="-17" y="-2" width="8" height="12" rx="4" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
-                <rect id="f-index" x="-10" y="-26" width="5" height="16" rx="2.5" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
-                <rect id="f-middle" x="-4" y="-28" width="5" height="18" rx="2.5" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
-                <rect id="f-ring" x="2" y="-26" width="5" height="16" rx="2.5" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
-                <rect id="f-pinky" x="8" y="-22" width="4.5" height="13" rx="2.2" fill="#f1c2a3" stroke="var(--text-main)" stroke-width="1.8"/>
-              </g>
-            </g>
-          </svg>
-          <div class="libras-letter-box" id="libras-sub-info">Bonequinho pronto para gesticular</div>
-        </div>
-      </aside>
     </div>
-  </main>
+    <p class="subtitle" id="librasResult">Sua mensagem aparecerá aqui.</p>
+    <small class="subtitle">Demonstração visual: a tradução real para Libras depende de integração com um serviço especializado.</small>
+  </div>
+</section>
 
-  <footer>
-    <strong>HARPIA — Inteligência Artificial Soberana Brasileira</strong> • Arquitetura Local-First com LIBRAS e Voz Fixa
-  </footer>
+<section id="voz" class="page">
+  <h1>Assistente de voz</h1>
+  <p class="subtitle">Transforme textos em áudio utilizando as vozes disponíveis no navegador.</p>
+  <div class="panel">
+    <label for="voiceText">Texto para falar</label>
+    <textarea id="voiceText" placeholder="Digite algo para o assistente falar..."></textarea>
+    <label for="voiceSelect">Selecionar voz</label>
+    <select id="voiceSelect"></select>
+    <button class="action" onclick="speakText()">▶ Reproduzir voz</button>
+    <button class="action secondary" onclick="stopSpeech()">■ Parar</button>
+  </div>
+</section>
 
-  <script>
-    const state = {
-      sector: 'sus',
-      themeMode: 'light',
-      librasOpen: true,
-      lastResponseText: '',
-      queue: []
-    };
+<section id="servicos" class="page">
+  <h1>Central de serviços</h1>
+  <p class="subtitle">Escolha uma categoria para consultar.</p>
+  <div class="service-grid">
+    <div class="service">
+      <h3>Educação</h3>
+      <p>Informações e apoio educacional.</p>
+      <button class="action" onclick="serviceMessage('Educação')">Acessar</button>
+    </div>
+    <div class="service">
+      <h3>Tecnologia</h3>
+      <p>Ajuda com ferramentas digitais.</p>
+      <button class="action" onclick="serviceMessage('Tecnologia')">Acessar</button>
+    </div>
+    <div class="service">
+      <h3>Acessibilidade</h3>
+      <p>Recursos para uma comunicação acessível.</p>
+      <button class="action" onclick="serviceMessage('Acessibilidade')">Acessar</button>
+    </div>
+    <div class="service">
+      <h3>Atendimento geral</h3>
+      <p>Orientações e informações gerais.</p>
+      <button class="action" onclick="serviceMessage('Atendimento geral')">Acessar</button>
+    </div>
+  </div>
+  <div class="panel" id="serviceResult">Selecione um serviço para começar.</div>
+</section>
 
-    const SECTOR_CONFIG = {
-      sus: {
-        name: 'Módulo de Serviço SUS',
-        instruction: 'Digite os dados para triagem e atendimento:',
-        placeholder: 'Descreva os sintomas ou atendimento clínico...',
-        prompts: ['Paciente com febre alta e dor no corpo', 'Verificar triagem de urgência'],
-        renderTool: () => `<p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Módulo de serviço padrão ativo para atendimento especializado.</p>`
-      },
-      chat: {
-        name: 'Chat Convencional',
-        instruction: 'Converse livremente com o chat convencional:',
-        placeholder: 'Digite qualquer mensagem para conversar...',
-        prompts: ['Olá, como você funciona?', 'Escreva um resumo sobre sustentabilidade'],
-        renderTool: () => `<p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Chat convencional livre. Tudo que digitar aqui será falado pela voz fixa e gesticulado em LIBRAS.</p>`
-      },
-      gov: {
-        name: 'Governo & Cidadania',
-        instruction: 'Insira termos burocráticos ou dúvidas:',
-        placeholder: 'Ex: Como atualizar o CadÚnico...',
-        prompts: ['Como solicitar benefícios sociais', 'Traduzir termo jurídico'],
-        renderTool: () => `<p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Módulo de tradução cidadã e utilidade pública.</p>`
-      },
-      empresa: {
-        name: 'Empresas & Logística',
-        instruction: 'Insira dados fiscais ou logísticos:',
-        placeholder: 'Ex: Validar CFOP 6102...',
-        prompts: ['Conferir NCM off-line', 'Validar manifesto de carga'],
-        renderTool: () => `<p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Módulo voltado a operações de empresas e rotas.</p>`
-      }
-    };
+<section id="chat" class="page">
+  <h1>Chat HARPIA</h1>
+  <p class="subtitle">Converse por mensagens de texto.</p>
+  <div class="panel">
+    <div class="chat-box" id="chatBox">
+      <div class="message bot">Olá! Sou a interface demonstrativa da HARPIA. Como posso ajudar?</div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="action" onclick="sendMessage()">Enviar</button>
+    </div>
+    <small class="subtitle">Este chat ainda não está conectado a um modelo de inteligência artificial.</small>
+  </div>
+</section>
 
-    function switchSector(sectorKey) {
-      state.sector = sectorKey;
-      document.body.setAttribute('data-sector', sectorKey);
-      document.querySelectorAll('.sector-card-btn').forEach(btn => {
-        btn.setAttribute('aria-pressed', btn.getAttribute('data-target') === sectorKey ? 'true' : 'false');
-      });
-      const cfg = SECTOR_CONFIG[sectorKey];
-      document.getElementById('module-heading-text').textContent = cfg.name;
-      document.getElementById('harpia-input').placeholder = cfg.placeholder;
-      document.getElementById('dynamic-sector-tools').innerHTML = cfg.renderTool();
-      document.getElementById('quick-prompts-container').innerHTML = cfg.prompts.map(p =>
-        `<button type="button" class="chip-btn" onclick="useQuickPrompt('${p}')">${p}</button>`
-      ).join('');
-    }
+<footer>HARPIA — Projeto demonstrativo de inteligência artificial brasileira.</footer>
+</main>
+</div>
 
-    function useQuickPrompt(text) {
-      document.getElementById('harpia-input').value = text;
-      onLiveTyping(text);
-      processHarpiaQuery();
-    }
+<script>
+function showPage(id, button) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+}
 
-    function processHarpiaQuery() {
-      const val = document.getElementById('harpia-input').value.trim();
-      if (!val) return;
-      const resp = `Resposta da HARPIA (${state.sector.toUpperCase()}):\nProcessado com sucesso: "${val}". O bonequinho traduziu para LIBRAS e a voz fixa leu o texto em português.`;
-      state.lastResponseText = resp;
-      document.getElementById('response-text').textContent = resp;
-      signPhrase(val);
-      speakTextFixed(resp);
-    }
+function prepareLibras() {
+  const text = document.getElementById('librasText').value.trim();
+  if (!text) {
+    alert('Digite uma mensagem primeiro.');
+    return;
+  }
+  document.getElementById('librasResult').textContent =
+    'Mensagem recebida: ' + text;
+  document.getElementById('avatarStatus').textContent =
+    'Mensagem preparada. A tradução em Libras requer integração especializada.';
+}
 
-    function clearConsole() {
-      document.getElementById('harpia-input').value = '';
-      onLiveTyping('');
-    }
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = speechSynthesis.getVoices();
+  const select = document.getElementById('voiceSelect');
+  const previous = localStorage.getItem('harpiaVoice');
+  select.innerHTML = '';
 
-    // VOZ FIXA (TRAVADA EM PT-BR E TIMBRE PADRÃO)
-    function speakTextFixed(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const clean = text.replace(/[•👉⚠️✅]/g, '');
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.lang = 'pt-BR';
-      utter.rate = 1.0;
-      utter.pitch = 1.0;
-      
-      // Fixa a voz padrão em português se disponível
-      const voices = window.speechSynthesis.getVoices();
-      const ptVoice = voices.find(v => v.lang === 'pt-BR' || v.lang.startsWith('pt'));
-      if (ptVoice) {
-        utter.voice = ptVoice;
-      }
-      
-      window.speechSynthesis.speak(utter);
-    }
+  voices.forEach((voice, index) => {
+    const option = document.createElement('option');
+    option.value = voice.name;
+    option.textContent = voice.name + ' (' + voice.lang + ')';
+    select.appendChild(option);
+  });
 
-    function readLastResponse() {
-      speakTextFixed(state.lastResponseText || document.getElementById('response-text').textContent);
-    }
+  if (previous && voices.some(v => v.name === previous)) {
+    select.value = previous;
+  } else {
+    const pt = voices.find(v => v.lang.toLowerCase().startsWith('pt'));
+    if (pt) select.value = pt.name;
+  }
+}
 
-    // TRADUÇÃO EM TEMPO REAL PARA O BONEQUINHO DE LIBRAS
-    const HAND_POSES = {
-      'DEFAULT': { x: 166, y: 128, rot: -5, fingers: [0, 1, 1, 1, 0], desc: 'Gesticulando em LIBRAS' }
-    };
+if ('speechSynthesis' in window) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
 
-    function applyHandPose(token) {
-      const handGroup = document.getElementById('right-hand-group');
-      const forearm = document.getElementById('right-forearm');
-      if (!handGroup || !forearm) return;
-      handGroup.setAttribute('transform', `translate(166, 126) rotate(0)`);
-      document.getElementById('libras-gloss-text').textContent = (token || 'HARPIA').toUpperCase().slice(0, 12);
-    }
+document.getElementById('voiceSelect').addEventListener('change', function() {
+  localStorage.setItem('harpiaVoice', this.value);
+});
 
-    function signPhrase(phrase) {
-      if (!state.librasOpen) return;
-      const words = phrase.toUpperCase().split(/\s+/).filter(Boolean);
-      if (words.length === 0) {
-        applyHandPose('HARPIA');
-        return;
-      }
-      let idx = 0;
-      applyHandPose(words[0]);
-      if (words.length > 1) {
-        const interval = setInterval(() => {
-          idx++;
-          if (idx >= words.length) {
-            clearInterval(interval);
-            return;
-          }
-          applyHandPose(words[idx]);
-        }, 400);
-      }
-    }
+function speakText() {
+  if (!('speechSynthesis' in window)) {
+    alert('Seu navegador não oferece suporte à leitura de voz.');
+    return;
+  }
+  const text = document.getElementById('voiceText').value.trim();
+  if (!text) {
+    alert('Digite um texto primeiro.');
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  const selected = document.getElementById('voiceSelect').value;
+  const voice = speechSynthesis.getVoices().find(v => v.name === selected);
+  if (voice) utterance.voice = voice;
+  utterance.lang = voice ? voice.lang : 'pt-BR';
+  speechSynthesis.speak(utterance);
+}
 
-    function onLiveTyping(text) {
-      signPhrase(text);
-    }
+function stopSpeech() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
 
-    function toggleLibrasPanel() {
-      state.librasOpen = !state.librasOpen;
-      document.getElementById('libras-aside').classList.toggle('hidden', !state.librasOpen);
-      document.getElementById('libras-state').textContent = state.librasOpen ? 'ON' : 'OFF';
-    }
+function serviceMessage(service) {
+  document.getElementById('serviceResult').textContent =
+    'Você selecionou: ' + service + '. Este módulo está preparado para receber informações e serviços específicos.';
+}
 
-    function cycleThemeMode() {
-      state.themeMode = state.themeMode === 'light' ? 'dark' : 'light';
-      document.body.setAttribute('data-theme', state.themeMode);
-    }
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const message = input.value.trim();
+  if (!message) return;
 
-    function triggerOlaHarpia() {
-      const greeting = "Olá! O assistente está pronto. Digite sua mensagem.";
-      speakTextFixed(greeting);
-      signPhrase("OLÁ HARPIA");
-      document.getElementById('voice-feedback-banner').classList.remove('hidden');
-      document.getElementById('voice-transcript-live').textContent = greeting;
-    }
+  addMessage(message, 'user');
+  input.value = '';
 
-    function stopVoiceListening() {
-      document.getElementById('voice-feedback-banner').classList.add('hidden');
-    }
+  setTimeout(() => {
+    addMessage(
+      'Recebi sua mensagem! Para responder com inteligência artificial, a HARPIA precisa ser conectada a um modelo de IA.',
+      'bot'
+    );
+  }, 400);
+}
 
-    window.addEventListener('DOMContentLoaded', () => {
-      switchSector('sus');
-      signPhrase('HARPIA');
-    });
-  </script>
+function addMessage(text, type) {
+  const box = document.getElementById('chatBox');
+  const message = document.createElement('div');
+  message.className = 'message ' + type;
+  message.textContent = text;
+  box.appendChild(message);
+  box.scrollTop = box.scrollHeight;
+}
+</script>
 </body>
 </html>
